@@ -1,0 +1,17 @@
+{
+  "name": "tetherfall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tetherfall: roguelike mobile de mineração espacial. Prova de conceito das mecânicas.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "playwright test",
+    "test:mobile": "playwright test --project=mobile",
+    "test:desktop": "playwright test --project=desktop",
+    "build:site": "bash scripts/build-site.sh . ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
