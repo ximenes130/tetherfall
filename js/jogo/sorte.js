@@ -19,4 +19,7 @@ function openBox(){G.boxQ--;const n=prizeCount(),pr=[],e=evoReady();if(e)pr.push
  const pool=[...PU,...XIC.slice(2)];let tick=setInterval(()=>{for(let i=0;i<5;i++){const el=$('sl'+i);if(el&&el.classList.contains('spin'))el.querySelector('i').innerHTML=svgIc(pool[Math.random()*pool.length|0],'#a199bd')}},90);boxTimers.push(tick);
  pr.forEach((q,i)=>boxTimers.push(setTimeout(()=>{const el=$('sl'+i);el.className='slot on';el.style.borderColor=q.col;el.innerHTML=`<i>${svgIc(q.ic,q.col)}</i><b>${q.t}</b><small style="color:${q.col}">${q.sub}</small>`;q.go();snd(600+i*180,.14,'triangle',.06,200);buzz(20);if(q.evo)domLuck(el,3,'#ffd166',false);else if(q.ri>=2&&S.f.rar)domLuck(el,q.ri===3?2:1,RAR[q.ri].c,true)},600+i*380)));
  boxTimers.push(setTimeout(()=>{clearInterval(tick);for(let i=n;i<5;i++){const el=$('sl'+i);el.className='slot off';el.innerHTML='<i></i><b>vazio</b><small></small>'}const card=$('ovBox').querySelector('.card');if(n===5||e){domLuck(card,3);G.stats.lucky[3]++}else if(n===3){domLuck(card,2);G.stats.lucky[2]++}$('boxTitle').textContent=e?`Evolução: ${e.n}!`:n===5?'Contêiner lendário: 5 prêmios!':n===3?'3 prêmios':'1 prêmio';$('bBoxOk').disabled=false},600+n*380))}
+// Botão do contêiner. Chamada por main.js.
+function initSorte(){
 $('bBoxOk').addEventListener('click',()=>{for(const t of boxTimers){clearTimeout(t);clearInterval(t)}boxTimers=[];if(G.boxQ>0)openBox();else openMods(G.lastTot)});
+}

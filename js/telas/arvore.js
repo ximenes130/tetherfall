@@ -44,6 +44,8 @@ function drawTreeBP(){const cv2=$('treeCv');if(!cv2||!TC)return;const w=cv2.clie
  const cx=w*.5,cy=h*.52,sc=Math.min(w,h)/54,toS=a=>[cx+a[1]*sc,cy-a[0]*sc];
  br.forEach((b,i)=>{const k=TBR(b,i),A=toS(TANC[k].a),P=[TANC[k].p[0]/100*w,TANC[k].p[1]/100*h],on=i===tTab;c.strokeStyle=on?'#22e6ff':'#22e6ff55';c.lineWidth=on?1.6:1;c.setLineDash(on?[]:[3,3]);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(P[0],A[1]+(P[1]-A[1])*.0);c.lineTo(P[0],P[1]);c.stroke();c.setLineDash([]);c.fillStyle=on?'#22e6ff':'#22e6ff88';c.beginPath();c.arc(A[0],A[1],on?3+Math.sin(t*5):2.2,0,7);c.fill()});
  if(S.f.n3d&&r3Ready())bp3Draw(c,w,h,dp,cx,cy,sc);else{c.save();c.translate(cx,cy);c.scale(sc,sc);c.rotate(-Math.PI/2);c.globalAlpha=.95;drawShip(c,TC.id,TC.lv,{t});c.restore()}}
+// Abas, nós e compra na árvore de módulos. Chamada por main.js.
+function initArvore(){
 $('treeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tTab=+b.dataset.tab;tsel=null;paintTree();snd(500,.04,'triangle',.03)});
 $('treeTags').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tTab=+b.dataset.tab;tsel=null;paintTree();snd(500,.04,'triangle',.03)});
 $('treeBox').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;tsel=b.dataset.id;paintTree();snd(640,.03,'triangle',.02)});
@@ -53,7 +55,4 @@ $('treeDet').addEventListener('click',e=>{if(e.target.closest('#bTreeBuy')==null
 $('bTree').addEventListener('click',()=>{paintTree();setMode('tree')});
 $('bShipUp').addEventListener('click',()=>openHangar(true));
 $('bTreeBack').addEventListener('click',()=>{TC=null;paintHangar();setMode('hangar')});
-$('bNext').addEventListener('click',()=>openHangar());
-$('bPlay').addEventListener('click',()=>openHangar());
-$('bPause').addEventListener('click',pause);$('bResume').addEventListener('click',resume);
-$('bRestart').addEventListener('click',()=>{newContract();setMode('play')});
+}

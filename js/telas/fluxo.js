@@ -16,6 +16,13 @@ function paintShop(){const sh=G.shop,owned=G.mods,tax=G.quota,cr=G.credits;paint
  const rc=rrCost();$('bReroll').textContent=`Sortear de novo: ${fmt(rc)} cr`;$('bReroll').disabled=cr<rc;
  $('modCur').textContent=(owned.length?'Melhorias ativas: '+modsSummary():'Nenhuma melhoria ativa neste turno.')+(G.tree.length?' · Árvore: '+G.tree.length+' módulos':'');
  paintRep();paintModAds()}
+// Loja da doca e navegação entre telas. Chamada por main.js.
+function initFluxo(){
 $('modList').addEventListener('click',e=>{const b=e.target.closest('.mod');if(!b||b.disabled)return;const pk=G.shop.pick[+b.dataset.ix],m=PU.find(x=>x.id===pk.id),c=modCost(m,pk.r);if(pk.sold||G.credits<c)return;G.credits-=c;G.stats.modSpend+=c;m.f(G.P,RAR[pk.r].k);G.mods.push(m.id);pk.sold=true;if(!clOn('gelo'))G.ship.fuel=G.P.fuelMax;snd(600,.1,'triangle',.05,200);toast(`${m.n} nível ${lvl(m.id)} (−${fmt(c)} cr)`);paintShop()});
 $('bReroll').addEventListener('click',()=>{const c=rrCost();if(G.credits<c)return;G.credits-=c;G.stats.rrSpend+=c;G.stats.rerolls++;G.shop.rr++;rollShop();snd(500,.08,'square',.04,300);paintShop()});
 $('bSkip').addEventListener('click',()=>{snd(300,.06,'triangle',.03);setMode('play')});
+$('bNext').addEventListener('click',()=>openHangar());
+$('bPlay').addEventListener('click',()=>openHangar());
+$('bPause').addEventListener('click',pause);$('bResume').addEventListener('click',resume);
+$('bRestart').addEventListener('click',()=>{newContract();setMode('play')});
+}

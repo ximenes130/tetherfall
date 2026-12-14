@@ -9,4 +9,5 @@ function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;
  if(G&&mode==='play'&&!$('ovRot').classList.contains('show')){if(G.fluxT>0)G.fluxT-=rdt;if(G.slowT>0)G.slowT-=rdt;if(G.refuelT>0)G.refuelT-=rdt;if(G.bigMap>0)G.bigMap-=rdt;if(G.luckSeq){G.luckSeq.t-=rdt;if(G.luckSeq.t<=0)luckyReveal()}if(G.lucky){G.lucky.t-=rdt;if(G.lucky.t<=0)G.lucky=null}for(const r of G.rings){r.r+=420*rdt;r.life-=rdt}if(G.rings.length)G.rings=G.rings.filter(r=>r.life>0);const sc=(G.fluxT>0?C.fluxSlow:1),I=readInput();for(let i=0;i<4&&mode==='play';i++)step(rdt*sc/4,I);fx(rdt*sc)}
  if(mode==='hangar')drawHangar();if(mode==='tree')drawTreeBP();render();requestAnimationFrame(frame)}
 window.TF={drawShip,R3,GEN,CL,mkSector,BIO,postcard,SCN,astroSet,drawAstroSet,offerQuota,board,QT,get SL(){return SL},band,feedP,get PUIDS(){return PU.map(m=>m.id)},get HG3(){return HG3},spawnWave,endRun,openHangar,get M(){return M},get G(){return G},get S(){return S},shatter,hook,openBox,EVO,s2w,get mode(){return mode}};
+initEntrada();initSorte();initSocorro();initFluxo();initArvore();initConfig();initHangar();initAnuncios();initTela();
 show('ovStart');requestAnimationFrame(frame);

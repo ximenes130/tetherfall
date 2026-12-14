@@ -38,10 +38,5 @@ function paintLiv(id,un){const el=$('hgLiv');if(!el)return;if(!un){el.innerHTML=
  el.innerHTML=`<div class="livh"><b>Pintura</b><span>vale para todas as naves · paga com reputação</span></div><div class="livs">`+LIV.map(([k,c])=>{const F=GEN.FAC[k],p=F.pal,ok=own.includes(k),on=k===cur;return`<button class="b lv${on?' on':''}${!ok&&M.rep<c?' no':''}" data-l="${k}" title="${F.tag}"><i style="background:linear-gradient(90deg,${GEN.hex(p.hull)} 0 42%,${GEN.hex(p.accent)} 42% 62%,${GEN.hex(p.neon)} 62% 82%,${GEN.hex(p.glow)} 82%)"></i>${F.nome}<small>${on?'em uso':ok?'usar':c+' rep'}</small></button>`}).join('')+'</div>'}
 function r3Purge(){if(!R3.ok||R3.tpl.size<=30)return;for(const T of R3.tpl.values()){for(const g of T.pool)R3.sc.remove(g);T.grp.traverse(o=>{if(o.isMesh)o.geometry.dispose()})}R3.tpl.clear()}
 
-$('hgInfo').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||!hgLvTxt)return;const L=+b.dataset.lv;hgLvSel={id:hgSel,L};$('hgInfo').querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('sel',x===b));$('hgLvD').innerHTML=hgLvTxt(L)});
-$('hgBoard').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;M.bpick=+b.dataset.ct;saveM();paintBoard();snd(520,.05,'triangle',.03,120)});
-$('hgLiv').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const k=b.dataset.l,id=hgSel,c=(LIV.find(x=>x[0]===k)||[])[1]||0;M.liv=M.liv||['cinturao'];
- if(!M.liv.includes(k)){if(M.rep<c){toast(`Faltam ${c-M.rep} de reputação para a pintura ${GEN.FAC[k].nome}`);return}M.rep-=c;M.liv.push(k);domLuck($('ovHangar').querySelector('.card'),2,GEN.hex(GEN.FAC[k].pal.neon))}
- M.s[id].pin=k;saveM();paintHangar();snd(520,.08,'triangle',.04,200)});
 if(S.f.n3d)r3Load();
 /* hangar da Doca 7: modelo low poly renderizado uma vez de cima, por setor */
