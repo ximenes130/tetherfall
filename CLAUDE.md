@@ -30,6 +30,7 @@ Não há build: o `index.html` carrega os estilos de `css/` e os arquivos de `js
 - O workflow `.github/workflows/pages.yml` roda sintaxe e testes; se falhar, não publica. A publicação sempre monta as duas branches juntas (`scripts/build-site.sh`).
 - `env.js` define `window.TF_ENV` (nome, prefixo do save, versão, commit). O deploy sobrescreve o arquivo. O `index.html` usa `KP` (prefixo) nas chaves `tf_meta`, `tf_s` e `tf_ads` do `localStorage`.
 - `badge.js` mostra o selo de ambiente fora de produção, com botão para apagar o save daquele ambiente.
+- PWA: `manifest.webmanifest`, `sw.js` (rede primeiro, cache como reserva offline) e `icons/` (fonte em `icons/icone.svg`). O registro e o botão Instalar ficam em `js/telas/tela-cheia.js`; `build-site.sh` copia os arquivos e renomeia o app fora de produção.
 
 ## Arquitetura
 

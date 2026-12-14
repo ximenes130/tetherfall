@@ -39,3 +39,4 @@ Registro das decisões do Luiz durante o protótipo, com o motivo quando houve.
 - **Sem build e sem ES modules**: scripts clássicos carregados em ordem. Mantém `file://` e o deploy simples; o estado compartilhado (`G`, `M`, `mode`) não poderia ser reatribuído via `import`.
 - A divisão foi mecânica (fatias contíguas na ordem original, conferidas byte a byte). Arrumar fronteiras, dividir o CSS e quebrar funções longas ficaram para etapas seguintes, cada uma com testes.
 - Produção em `main` (raiz do Pages) e homologação em `develop` (`/hml/`), no mesmo repositório, com saves separados.
+- **PWA**: `manifest.webmanifest` (paisagem, tela cheia) e `sw.js` com rede primeiro e cache só como reserva offline, para nunca servir versão velha. Cada ambiente tem escopo, cache e nome de app próprios (`Tetherfall hml`).

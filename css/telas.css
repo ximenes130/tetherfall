@@ -71,3 +71,5 @@ h2 .gchip{font-size:22px;margin-left:8px;vertical-align:middle}
 @media(max-height:430px){.ficha{margin:-14px -16px 10px;padding:8px 16px}}
 .micons{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:210px;white-space:normal;vertical-align:middle}.micons i{position:relative;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:6px;background:#22e6ff0d}.micons svg{width:18px;height:18px}.micons b{position:absolute;right:-4px;bottom:-5px;font:700 10px "Chakra Petch",sans-serif;color:#0a0812;background:var(--gold);border-radius:6px;padding:0 3px;line-height:13px}
 #sumTab td:last-child{white-space:normal;overflow-wrap:anywhere;max-width:60%;padding-left:10px}
+/* Instalado como app (PWA): já abre sem a interface do navegador, o botão de tela cheia sobra. */
+@media (display-mode:fullscreen),(display-mode:standalone){.fsb{display:none}}

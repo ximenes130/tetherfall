@@ -18,7 +18,12 @@ copy() {
   mkdir -p "$dst"
   cp "$src/index.html" "$src/badge.js" "$dst/"
   cp -r "$src/vendor" "$dst/"
-  for d in css js; do if [ -d "$src/$d" ]; then cp -r "$src/$d" "$dst/"; fi; done
+  for d in css js icons; do if [ -d "$src/$d" ]; then cp -r "$src/$d" "$dst/"; fi; done
+  # PWA: manifesto e service worker (só se a branch já tiver). Fora de produção, o app instalado leva o nome do ambiente.
+  for f in manifest.webmanifest sw.js; do if [ -f "$src/$f" ]; then cp "$src/$f" "$dst/"; fi; done
+  if [ -n "$prefix" ] && [ -f "$dst/manifest.webmanifest" ]; then
+    sed -i -E "s/\"(short_)?name\": \"Tetherfall\"/\"\1name\": \"Tetherfall $name\"/" "$dst/manifest.webmanifest"
+  fi
   ver=$(git -C "$src" describe --tags --always 2>/dev/null || echo dev)
   commit=$(git -C "$src" rev-parse --short HEAD 2>/dev/null || echo local)
   built=$(date -u +%Y-%m-%dT%H:%MZ)
