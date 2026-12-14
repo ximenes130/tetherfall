@@ -5,7 +5,7 @@
   "description": "Tetherfall: roguelike mobile de mineração espacial. Prova de conceito das mecânicas.",
   "scripts": {
     "serve": "python3 -m http.server 8080",
-    "check": "node scripts/check-syntax.mjs",
+    "check": "node scripts/check-syntax.mjs && node scripts/check-globals.mjs",
     "test": "playwright test",
     "test:mobile": "playwright test --project=mobile",
     "test:desktop": "playwright test --project=desktop",

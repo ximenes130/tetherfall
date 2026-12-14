@@ -18,9 +18,12 @@ copy() {
   mkdir -p "$dst"
   cp "$src/index.html" "$src/badge.js" "$dst/"
   cp -r "$src/vendor" "$dst/"
+  for d in css js; do if [ -d "$src/$d" ]; then cp -r "$src/$d" "$dst/"; fi; done
   ver=$(git -C "$src" describe --tags --always 2>/dev/null || echo dev)
   commit=$(git -C "$src" rev-parse --short HEAD 2>/dev/null || echo local)
   built=$(date -u +%Y-%m-%dT%H:%MZ)
+  # Versão nos endereços locais: o Pages guarda cache por 10 min e misturaria arquivos de deploys diferentes.
+  sed -i -E "s#(src|href)=\"((js|css)/[^\"?]+|env\.js|badge\.js)\"#\1=\"\2?v=$commit\"#g" "$dst/index.html"
   printf "window.TF_ENV={name:'%s',prefix:'%s',version:'%s',commit:'%s',built:'%s'};\n" \
     "$name" "$prefix" "$ver" "$commit" "$built" > "$dst/env.js"
   echo "  $name -> $dst ($ver, $commit)"

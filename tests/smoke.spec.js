@@ -8,6 +8,17 @@ test('carrega, abre o hangar e mostra 3 contratos', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('todos os arquivos locais carregam e os ganchos de teste existem', async ({ page }) => {
+  const bad = [];
+  page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) bad.push(`${r.status()} ${r.url()}`); });
+  page.on('requestfailed', r => { if (!/fonts\.(googleapis|gstatic)/.test(r.url())) bad.push(`falhou ${r.url()}`); });
+  const errors = await boot(page);
+  const keys = await page.evaluate(() => Object.keys(window.TF));
+  for (const k of ['GEN', 'R3', 'CL', 'QT', 'BIO', 'mkSector', 'board', 'endRun', 'openHangar', 'spawnWave', 'G', 'M', 'S', 'mode']) expect(keys).toContain(k);
+  expect(bad).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('save usa o prefixo do ambiente', async ({ page }) => {
   await boot(page);
   await toHangar(page);

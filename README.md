@@ -34,7 +34,9 @@ O script cria o repositório, envia `main` e `develop`, ativa o GitHub Pages via
 ## Estrutura
 
 ```
-index.html            o jogo inteiro (HTML, CSS e JS)
+index.html            telas em HTML; carrega o CSS e os scripts em ordem
+css/                  estilos
+js/                   o jogo, um assunto por arquivo (mapa no CLAUDE.md)
 env.js                ambiente (sobrescrito no deploy)
 badge.js              selo de ambiente fora de produção
 vendor/three.min.js   Three.js r128 (MIT)

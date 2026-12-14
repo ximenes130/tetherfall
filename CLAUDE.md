@@ -15,7 +15,7 @@ CHROME_PATH=/usr/bin/google-chrome npm test   # usa um Chrome já instalado
 npm run build:site                 # gera _site/ como o deploy faria
 ```
 
-Não há build: o jogo é o próprio `index.html`. Abrir o arquivo direto (`file://`) funciona, mas o Three.js local só carrega via servidor; sem ele, o jogo tenta o CDN.
+Não há build: o `index.html` carrega `css/jogo.css` e os arquivos de `js/` por `<script>`, em ordem. Abrir o arquivo direto (`file://`) funciona, mas o Three.js local só carrega via servidor; sem ele, o jogo tenta o CDN.
 
 ## Ambientes e fluxo
 
@@ -33,30 +33,57 @@ Não há build: o jogo é o próprio `index.html`. Abrir o arquivo direto (`file
 
 ## Arquitetura
 
-Um único `index.html` (~360 KB): CSS, HTML das telas e um script grande dentro de um bloco `{ ... }`. Three.js r128 fica em `vendor/`. Fontes do Google Fonts (Chakra Petch, Pixelify Sans).
+`index.html` tem só o HTML das telas e carrega `css/jogo.css` e 45 arquivos de `js/`, um assunto por arquivo. São **scripts clássicos** (sem `import`): as declarações de topo de todos os arquivos dividem o escopo global, e a ordem dos `<script>` no `index.html` é a ordem de execução. Three.js r128 fica em `vendor/`. Fontes do Google Fonts (Chakra Petch, Pixelify Sans).
 
-Para se orientar, procure estes marcadores no arquivo (os números de linha mudam):
+Onde está cada coisa (ordem de carga):
 
-| Marcador | Conteúdo |
+| Arquivo | Conteúdo |
 |---|---|
-| `const MATS`, `const DEF_F`, `const FLAGS`, `const PARS` | materiais, flags e parâmetros de ajuste (tela de configurações) |
-| `const SHIPS` | as 6 naves e suas árvores de módulos |
-| `/* ---------- estado ---------- */` | `newTurn`, `genSector` (asteroides do setor) |
-| `const PT=`, `function spawnWave` | tipos de pirata e ondas |
-| `/* ---------- simulação ---------- */` | `function step(`: física, cabo, piratas, doca |
-| `/* ---------- fluxo de telas ---------- */` | início, fim de contrato (`endRun`), resumo |
-| `/* ---------- hangar ---------- */` | `openHangar`, árvore, loja |
-| `/* ---------- anúncios simulados ---------- */` | recompensa por anúncio e telemetria |
-| `/* ---------- gerador do Estaleiro Low Poly (bloco GEN) ---------- */` | gerador procedural de naves (`GEN.generate`, facções `GEN.FAC`) |
-| `/* ---------- Three.js ---------- */` | `R3` (naves 3D renderizadas offscreen e coladas no canvas 2D), `shipSpec`, `pirSpec` |
-| `/* Hangar 3D` | `HG3`: plataforma, cidade e outdoors do Hangar; pinturas (`LIV`) |
-| `function mkSector` | setor procedural: nome, cliente, facção pirata, paleta, `vis` (cenário) |
-| `function stationBuild`, `drawHangarSt` | modelo 3D da Doca 7 renderizado uma vez por setor |
-| `function hudCard`, `feedP`, `band(`, `dockBtn` | HUD, notificações e botão de ancorar |
-| `const CL=` até `function clReward` | contratos: cláusulas, quadro (`mkBoard`, `mkOffer`, `paintBoard`), porte da encomenda (`QT`, `offerQuota`), cobrador (`tollState`) |
-| `/* ---------- cenário procedural por setor` | biomas (`BIO`), céu, astros (`mkAP`, `astroPaint`, `astroSet`), estruturas, partículas, cartões-postais |
-| `function render(` | desenho do quadro: fundo, mundo, naves, HUD |
-| `window.TF=` | ganchos de teste e depuração |
+| `js/nucleo/config.js` | `KP`, `$`, canvas, `C`, `MATS`, flags e parâmetros (`DEF_F`, `DEF_R`, `S`, `FLAGS`, `PARS`) |
+| `js/dados/modulos.js` | módulos (`MODS`, `PU`, `XIC`), raridade (`RAR`), evoluções (`EVO`) |
+| `js/dados/naves.js` | árvores de módulos (`TREE_*`), as 6 naves (`SHIPS`) |
+| `js/nucleo/meta.js` | meta-progressão `M` e `saveM`, custos de nível |
+| `js/render/nave2d.js` | nave em 2D (`SHP`, `drawShip`) |
+| `js/jogo/auxiliares.js` | efeitos de módulo, ícones (`svgIc`), `rnd`, `fmt` |
+| `js/jogo/geometria.js` | polígonos, corpos (`mkBody`), materiais (`pickMat`, `value`) |
+| `js/jogo/estado.js` | `G`, `mode`, `newContract`, `newTurn`, `genSector` |
+| `js/jogo/efeitos.js` | som, vibração, `toast`, partículas |
+| `js/jogo/reboque.js` | cabo: `hook`, `release`, `crack`, `hurt` |
+| `js/jogo/armas.js` | tiro, feixe, pulso, investida, mísseis, `shatter` |
+| `js/jogo/piratas.js` | tipos (`PT`), ondas (`spawnWave`), destroços, `boom` |
+| `js/jogo/sorte.js` | sorte, `hitPirate`, `deliver`, `anchor`, caixas (`openBox`) |
+| `js/jogo/socorro.js` | morte, reboque pago, reparo |
+| `js/jogo/entrada.js` | toque, teclado e mouse (`inp`, `readInput`, mira assistida) |
+| `js/jogo/simulacao.js` | `step(dt)`: física, cabo, piratas, doca; `fx` |
+| `js/telas/fluxo.js` | `show`, `setMode`, loja da doca |
+| `js/telas/resumo.js` | notas, `endRun`, resumo |
+| `js/telas/arvore.js` | árvore de módulos |
+| `js/telas/config.js` | ajuda e tela de configurações |
+| `js/telas/hangar.js` | `openHangar`, `paintHangar` |
+| `js/telas/anuncios.js` | anúncios simulados e telemetria (`T`) |
+| `js/telas/tela-cheia.js` | rotação, tela cheia |
+| `js/render/desenho.js` | estrelas, radar, tela de abertura |
+| `js/gen/estaleiro.js` | gerador procedural de naves (`GEN.generate`, `GEN.mkRng`, facções `GEN.FAC`) |
+| `js/visual/setor.js` | pinturas (`LIV`), `shipSpec`, `pirSpec`, `mkSector`, briefing |
+| `js/render/rochas.js` | asteroides facetados, doca, nebulosa |
+| `js/tres/r3.js` | `R3`: naves 3D renderizadas offscreen e coladas no canvas 2D |
+| `js/tres/hangar3d.js` | `HG3`: plataforma, cidade e outdoors do Hangar |
+| `js/tres/estacao.js` | Doca 7 em 3D (`stationBuild`, `drawHangarSt`), prévia da árvore |
+| `js/render/meteoros.js` | fogo dos meteoros |
+| `js/hud/cartao.js` | `hudCard`, arcos de casco e combustível |
+| `js/hud/avisos.js` | `feedP`, `band`, `btnNo` |
+| `js/hud/tutorial.js` | dicas de controle, `dockBtn` |
+| `js/contratos/clausulas.js` | cláusulas (`CL`), condições (`FAV`), `clOn`, `favOn` |
+| `js/contratos/quadro.js` | porte (`QT`, `offerQuota`), `mkOffer`, `mkBoard`, `paintBoard` |
+| `js/contratos/execucao.js` | `clStart`, `clPre`, cobrador (`tollState`), `stepClauses` |
+| `js/contratos/recompensa.js` | `clEnd`, `clReward`, `clSum` |
+| `js/cenario/biomas.js` | biomas (`BIO`), `mkVis`, luz do setor (`SL`) |
+| `js/cenario/ceu.js` | ruído e céu |
+| `js/cenario/astros.js` | astros (`mkAP`, `astroPaint`, `astroSet`) |
+| `js/cenario/estruturas.js` | estruturas distantes, fundo em cache (`scBG`) |
+| `js/cenario/cena.js` | `drawScene`, eventos e partículas de ambiente, cartões-postais |
+| `js/render/render.js` | `render()`: fundo, mundo, naves, HUD |
+| `js/main.js` | layout, `resize`, laço `frame`, `window.TF`, início |
 
 Detalhes em `docs/arquitetura.md`. Regras de jogo em `docs/contratos.md` e `docs/identidade-visual.md`.
 
@@ -67,13 +94,16 @@ Detalhes em `docs/arquitetura.md`. Regras de jogo em `docs/contratos.md` e `docs
 - **Determinismo**: o que depende do setor sai da semente (`GEN.mkRng(seed+'|sufixo')`). Use um sufixo novo para cada fluxo de sorteio, para não alterar sorteios existentes.
 - **Desempenho**: tudo que é estático é gerado uma vez (por setor ou por tamanho de tela) e guardado em cache no objeto do setor (`sec._bg`, `sec._hg` etc.). No quadro, só cópias de imagem.
 - **Cores reservadas**: ciano (gelo), lavanda (irídio), magenta (cristal), laranja (sucata) e amarelo (caixa) identificam minérios. Decoração não usa essas cores nas rochas.
+- **Um assunto por arquivo.** Código novo vai no arquivo do assunto (tabela acima). Arquivo novo exige um `<script src>` no `index.html` na posição certa da ordem de carga; `npm run check` acusa arquivo esquecido e nome global repetido entre arquivos.
+- **Ordem de carga**: um arquivo só pode usar, **durante a carga**, o que arquivos anteriores já declararam. Dentro de funções chamadas depois, qualquer nome global serve. Ao mover código entre arquivos, mover para mais cedo é seguro; para mais tarde, confira se algo o usa na carga.
 - **Mudanças grandes**: edite por substituição exata de trechos únicos e confira a contagem de ocorrências. Depois rode `npm run check` e os testes.
 - **Ganchos de teste**: exponha em `window.TF` o que os testes precisarem.
 - Textos do jogo em português, sem travessão.
 
 ## Armadilhas conhecidas
 
-- O script está dentro de um bloco `{}`. Declarações `const` no topo do bloco não existem antes de serem executadas: não chame funções que usam essas constantes durante a carga.
+- Declarações `const`/`let` não existem antes de serem executadas, e uma `function` de um arquivo posterior ainda não existe durante a carga de um anterior: não chame, durante a carga, nada declarado mais adiante.
+- Nomes globais como `top`, `name`, `status`, `location` colidem com `window`; `npm run check` recusa.
 - Substituições com "substituir tudo" já corromperam definições de função (ex.: `drawRadar`). Prefira trechos únicos.
 - CSS `position:relative` em `#bBrake,#bHook,#bDock` quebra o layout dos botões de toque.
 - Animações de "negado" usam a propriedade `translate:` para não sobrescrever `transform`.

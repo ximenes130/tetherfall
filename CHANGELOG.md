@@ -2,6 +2,12 @@
 
 Formato: versões em `main` com tag `vX.Y.Z`. Datas no fuso de Brasília.
 
+## Não publicado
+
+- **Código dividido em arquivos:** `index.html` ficou só com as telas; CSS em `css/jogo.css` e o script em 45 arquivos de `js/`, um assunto por arquivo, carregados em ordem. Sem mudança de comportamento.
+- **Checagens:** `npm run check` acusa arquivo de `js/` não carregado e nome global repetido entre arquivos. Teste novo confere que todos os arquivos locais carregam.
+- **Deploy:** copia `css/` e `js/` e acrescenta `?v=<commit>` aos endereços, contra cache misturado.
+
 ## v0.1.0 · 2026-12-03
 
 Primeira versão no repositório, exportada do protótipo.
