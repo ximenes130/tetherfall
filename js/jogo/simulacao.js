@@ -1,6 +1,10 @@
 /* ---------- simulação ---------- */
 function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend.at){openTow();return}G.t+=dt;G.dtL=dt;stepClauses(dt);s.touch=false;s.thr=0;s.brk=false;
  if(s.dead>0){s.dead-=dt;if(s.dead<=0&&G.forceFail){endRun(false);return}if(s.dead<=0)Object.assign(s,{x:C.dock.x,y:C.dock.y,vx:0,vy:0,fuel:P.fuelMax,hull:Math.round(P.hullMax*.4),dead:0})}
+ stepShip(dt,I,s,P,B);stepBodies(dt,P,B);stepContact(dt,s,P,B);stepDock(dt,s,P);stepShots(dt,I,s,P,B);stepPirates(dt,s,P);stepEnemyFire(dt,s,P,B);stepMeteors(dt,s,B);
+ if(G.t>=G.dur)endRun(false)}
+// Nave: propulsão, freio, gravidade, limites do mapa e tração do cabo.
+function stepShip(dt,I,s,P,B){
  const cm=cargoM();
  if(!s.dead){
   if(I.m>.05&&s.fuel>0){const acc=P.thrust*100/(100+cm);s.vx+=I.x*acc*dt;s.vy+=I.y*acc*dt;s.fuel=Math.max(0,s.fuel-C.thrustCost*I.m*dt*(G.fuelK||1));s.thr=I.m;G.moveT+=dt;
@@ -15,6 +19,9 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
    if(ext>P.ropeX&&!G.noCrack){detach(h);band('CABO ROMPEU','#ff5a4f',1.6,true);snd(200,.15,'square',.05,-150);continue}
    const nx=dx/d,ny=dy/d,rel=(h.vx-A.vx)*nx+(h.vy-A.vy)*ny,f=18*ext+5*rel;if(f<=0)continue;const tot=am+h.m;
    h.vx-=nx*f*(am/tot)*dt;h.vy-=ny*f*(am/tot)*dt;A.vx+=nx*f*(h.m/tot)*dt;A.vy+=ny*f*(h.m/tot)*dt}}
+}
+// Asteroides: movimento, bordas, afastamento da doca e colisões entre eles.
+function stepBodies(dt,P,B){
  for(const b of B){if(G.flow&&!b.hk&&!(b.thrown>0))flowBody(b);b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;if(b.cc>0)b.cc-=dt;
   if(b.x<b.cr||b.x>C.WW-b.cr){b.vx*=-.6;b.x=Math.max(b.cr,Math.min(C.WW-b.cr,b.x))}if(b.y<b.cr||b.y>C.WH-b.cr){b.vy*=-.6;b.y=Math.max(b.cr,Math.min(C.WH-b.cr,b.y))}
   if(!b.hk&&!(b.thrown>0&&S.f.throw)){const dx=b.x-C.dock.x,dy=b.y-C.dock.y,d=Math.hypot(dx,dy)||1,lim=C.dock.r+b.cr+20;if(d<lim){b.x=C.dock.x+dx/d*lim;b.y=C.dock.y+dy/d*lim;b.vx+=dx/d*10;b.vy+=dy/d*10}}}
@@ -24,6 +31,9 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
   const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(vn<0){const jj=-1.3*vn/im;a.vx-=jj*nx/a.m;a.vy-=jj*ny/a.m;b.vx+=jj*nx/b.m;b.vy+=jj*ny/b.m;
    const ev=-vn*(a.hk&&b.hk&&S.f.damp&&P.damp?1-S.r.dampK/100:1);if(ev>P.crackV&&G.fluxT<=0){if(a.hk)crack(a);if(b.hk)crack(b)}
    if(S.f.kin&&-vn>120){const th=a.thrown>0?a:b.thrown>0?b:null,tg=th===a?b:a;if(th&&!tg.hk&&tg.mat!=='box'){tg.hp-=kinetic(th,-vn);burst(tg.x,tg.y,8,'#9ff6ff',120,.35,2);if(tg.hp<=0){G.stats.kinBreaks++;floatT(tg.x,tg.y-tg.R,'QUEBRA CINÉTICA','#9ff6ff');if(G.fluxT<=0)G.flux=Math.min(P.fluxN,G.flux+1);shatter(tg,false)}}}}}}
+}
+// Nave contra asteroides (impacto, investida), nanorrobôs coletores e morte.
+function stepContact(dt,s,P,B){
  if(!s.dead)for(const b of B){const dx=b.x-s.x,dy=b.y-s.y,rr=C.shipR+b.cr;if(Math.abs(dx)>rr||Math.abs(dy)>rr)continue;const d2=dx*dx+dy*dy;if(d2>=rr*rr)continue;
   const d=Math.sqrt(d2)||1,nx=dx/d,ny=dy/d,pen=rr-d;if(!b.hk)s.touch=true;const tot=C.shipM+b.m;s.x-=nx*pen*b.m/tot;s.y-=ny*pen*b.m/tot;b.x+=nx*pen*C.shipM/tot;b.y+=ny*pen*C.shipM/tot;
   const vn=(b.vx-s.vx)*nx+(b.vy-s.vy)*ny;if(vn<0){const im=1/C.shipM+1/b.m,jj=-1.4*vn/im,svx=s.vx,svy=s.vy;s.vx-=jj*nx/C.shipM;s.vy-=jj*ny/C.shipM;b.vx+=jj*nx/b.m;b.vy+=jj*ny/b.m;
@@ -31,14 +41,18 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
    if(front&&!b.hk){if(b.mat!=='box'&&-vn>P.ramMin)ram(b,-vn,svx,svy)}else if(!b.hk&&-vn>110){hurt((-vn-110)*.15);G.shake=Math.min(12,G.shake+(-vn-110)*.05);snd(120,.1,'square',.05,-50);buzz(40)}}}
  if(P.magnet&&!s.dead){const mth=magM(P.magnet),mr=magR(P.magnet),acc=140+50*P.magnet;for(const b of B.slice()){if(b.hk||b.m>mth||b.mat==='box'||b.thrown>0)continue;if(G.binT+b.m>nanoCap(P.magnet)){if((G.nanoFull||0)<G.t&&Math.hypot(s.x-b.x,s.y-b.y)<mr){G.nanoFull=G.t+4;floatT(s.x,s.y-36,'Compartimento dos nanorrobôs cheio: descarregue na doca','#7fd8ff')}continue}const dx=s.x-b.x,dy=s.y-b.y,d=Math.hypot(dx,dy);if(d>mr)continue;b.mg=G.t;b.vx+=dx/d*acc*dt;b.vy+=dy/d*acc*dt;if(d<C.shipR+b.cr+4){b.rev=true;G.bin+=value(b)*(1-S.r.nanoPen/100);G.binT+=b.m;floatT(b.x,b.y,'+nano','#7fd8ff');G.bodies.splice(G.bodies.indexOf(b),1);magCollect(b)}}}
  if(!s.dead&&s.hull<=0)killShip();
+}
+// Doca: reabastecimento, entrega, descarga dos nanorrobôs e alerta de combustível.
+function stepDock(dt,s,P){
  G.inDock=!s.dead&&Math.hypot(s.x-C.dock.x,s.y-C.dock.y)<C.dock.r;
  if(G.inDock){if(s.fuel<P.fuelMax&&!clOn('gelo')){s.fuel=Math.min(P.fuelMax,s.fuel+90*dt);G.refuelT=.3}if(G.hooked.length){const hadBox=G.hooked.some(h=>h.mat==='box');deliver();if(hadBox)feedP('Contêiner na doca: ancore para abrir','#ffd166')}}
  G.unloading=false;if(G.inDock&&G.binT>0){if(Math.hypot(s.vx,s.vy)<40){G.unloading=true;const t=Math.min(G.binT,S.r.nanoRate*dt),v=G.bin*t/G.binT;G.bin-=v;G.binT-=t;G.credits+=v;G.unAcc=(G.unAcc||0)+v;if(Math.random()<.4){const a=rnd(0,6.28);G.parts.push({x:s.x+Math.cos(a)*12,y:s.y+Math.sin(a)*12,vx:Math.cos(a)*rnd(60,120),vy:Math.sin(a)*rnd(60,120),life:.6,max:.6,c:'#7fd8ff',s:2.6})}
    if(G.binT<=.001){G.bin=0;G.binT=0;floatT(s.x,s.y-40,`Nano descarregado +${fmt(G.unAcc)} cr`,'#7fd8ff');snd(880,.12,'triangle',.05,300);buzz(20);G.stats.nanoCr+=G.unAcc;G.unAcc=0}}}
  {const fr=s.fuel/P.fuelMax,lv=s.dead||G.inDock?0:fr<=0?3:fr<.1?2:fr<.25?1:0;if(lv>(G.fuelLv||0)){if(lv===1){feedP('Combustível baixo: volte à doca','#ffb000');buzz([60,60,60])}else if(lv===2){band('COMBUSTÍVEL CRÍTICO','#ff5a4f',2,true);buzz([90,50,90,50,90])}else{buzz(250)}}G.fuelLv=lv;
   if(lv&&lv<3){G.fuelBeep=(G.fuelBeep||0)-dt;if(G.fuelBeep<=0){G.fuelBeep=lv===2?1.1:2.4;snd(lv===2?660:520,.09,'square',.035);setTimeout(()=>snd(lv===2?440:390,.09,'square',.035),110)}}}
- 
- /* tiros */
+}
+// Tiros do jogador e dos drones, escudo, investida e peças arremessadas.
+function stepShots(dt,I,s,P,B){
  G.aim.x=I.ax;G.aim.y=I.ay;G.aim.on=!!(I.ax||I.ay);
  if(G.fireCd>0)G.fireCd-=dt;
  if(P.beam){if(I.fire&&!s.dead&&!(G.solarT>0)&&(I.ax||I.ay))beamStep(dt,I.ax,I.ay)}else if(I.fire&&!s.dead&&!(G.solarT>0)&&G.fireCd<=0&&(I.ax||I.ay)){if(fire(I.ax,I.ay)!==false)G.fireCd=1/P.rate}
@@ -58,7 +72,9 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
  for(const b of B.slice()){if(!(b.thrown>0))continue;b.thrown-=dt;const sp=Math.hypot(b.vx,b.vy);if(sp<70)b.thrown=0;
   if(S.f.throw&&dockD(b.x,b.y)<C.dock.r+b.cr*.5){throwDeliver(b);continue}
   if(S.f.kin)for(const pq of G.pirates){if(pq.gone||Math.hypot(pq.x-b.x,pq.y-b.y)>pq.r+b.cr)continue;const rv=Math.hypot(b.vx-pq.vx,b.vy-pq.vy),dm=kinetic(b,rv)/G.P.dmg;const was=pq.hp;hitPirate(pq,dm);b.vx*=.4;b.vy*=.4;b.thrown=0;floatT(pq.x,pq.y-pq.r-10,`Impacto −${Math.round(dm*G.P.dmg)}`,'#9ff6ff');if(pq.gone&&was>0){G.stats.kinKills++;const T=PT[pq.t],extra=Math.round(T.bounty*(1+.1*(pq.n-1)));G.credits+=extra;G.stats.bounty+=extra;floatT(pq.x,pq.y-pq.r-30,`ABATE CINÉTICO +${extra} cr`,'#9ff6ff')}break}}
- /* piratas */
+}
+// Ondas e comportamento dos piratas (perseguição, laser, mísseis, corte do cabo).
+function stepPirates(dt,s,P){
  const cm2=cargoM(),sd=dockD(s.x,s.y),z=zoneOf(sd),safe=sd<C.dock.r*4;
  const pirOk=(zz,cc)=>zz===3||(zz===2&&cc>.3*P.cap)||cc>.6*P.cap;
  if(G.waveCd>0)G.waveCd-=dt;
@@ -87,6 +103,9 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
   if(!s.dead&&p.hcd<=0&&P.ram&&Math.hypot(p.x-s.x,p.y-s.y)<C.shipR+p.r&&(Math.cos(s.ang)*(p.x-s.x)+Math.sin(s.ang)*(p.y-s.y))/(Math.hypot(p.x-s.x,p.y-s.y)||1)>=Math.cos(P.prowA)){const rv=Math.hypot(s.vx-p.vx,s.vy-p.vy),mu=Math.max(.5,rv/100)*(G.dashT>0?1.5:1);hitPirate(p,mu);p.hcd=.8;const dx2=p.x-s.x,dy2=p.y-s.y,d2=Math.hypot(dx2,dy2)||1;p.vx=dx2/d2*320;p.vy=dy2/d2*320;s.vx*=.6;s.vy*=.6;G.shake=8;floatT(p.x,p.y-p.r-8,`impacto −${Math.round(mu*P.dmg)}`,'#7fe08a');snd(110,.12,'square',.06,-60);buzz(35)}
   if(!s.dead&&p.hcd<=0&&Math.hypot(p.x-s.x,p.y-s.y)<C.shipR+p.r){const dmg=Math.round((p.t==='scout'?10:6)*p.dmgK);hurt(dmg);p.hits++;p.hcd=.8;const dx2=p.x-s.x,dy2=p.y-s.y,d2=Math.hypot(dx2,dy2)||1;p.vx=dx2/d2*300;p.vy=dy2/d2*300;s.vx-=dx2/d2*60;s.vy-=dy2/d2*60;G.shake=7;floatT(s.x,s.y-20,`−${dmg} casco`,'#ff5a4f');snd(140,.08,'square',.05);buzz(40)}}
  if(G.pirates.some(q=>q.gone))G.pirates=G.pirates.filter(q=>!q.gone);
+}
+// Tiros e mísseis inimigos.
+function stepEnemyFire(dt,s,P,B){
  for(const e of G.eshots){e.x+=e.vx*dt;e.y+=e.vy*dt;e.life-=dt;if(e.life<=0){e.dead=true;continue}
   if(!s.dead&&Math.hypot(e.x-s.x,e.y-s.y)<C.shipR+3){const v=Math.round(e.dmg);hurt(v);e.dead=true;G.shake=Math.min(12,G.shake+3);burst(e.x,e.y,5,'#ff5a4f',90,.3,2);snd(160,.05,'square',.04);continue}
   for(const b of B){if(Math.abs(e.x-b.x)>b.cr||Math.abs(e.y-b.y)>b.cr)continue;if(Math.hypot(e.x-b.x,e.y-b.y)<b.cr){e.dead=true;burst(e.x,e.y,3,'#ff9a8a',60,.25,2);if(b.hk&&S.f.shieldc){G.stats.blocks++;burst(e.x,e.y,6,'#9ff6ff',90,.3,2);if((G.blkT|0)<G.t){G.blkT=G.t+.6;floatT(b.x,b.y-b.R,'Bloqueio','#9ff6ff')}}break}}}
@@ -97,7 +116,9 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
   if(!s.dead&&Math.hypot(m.x-s.x,m.y-s.y)<C.shipR+8){m.dead=true;boom(m.x,m.y,m.dmg,75);continue}
   for(const b of B){if(Math.abs(m.x-b.x)>b.cr||Math.abs(m.y-b.y)>b.cr)continue;if(Math.hypot(m.x-b.x,m.y-b.y)<b.cr){m.dead=true;const perf=b.hk&&S.f.shieldc&&!s.dead&&Math.hypot(m.x-s.x,m.y-s.y)<130;if(perf){boom(m.x,m.y,0,75,true);G.stats.perfect++;if(G.fluxT<=0)G.flux=Math.min(P.fluxN,G.flux+1);floatT(b.x,b.y-b.R-10,'BLOQUEIO PERFEITO','#9ff6ff');snd(1200,.15,'triangle',.06,500);buzz(40)}else boom(m.x,m.y,m.dmg,75);break}}}
  if(G.missiles.some(q=>q.dead))G.missiles=G.missiles.filter(q=>!q.dead);
- /* meteoros */
+}
+// Chuva de meteoros.
+function stepMeteors(dt,s,B){
  const SH=G.sh;
  if(!SH.on&&G.t>=SH.next){SH.on=true;SH.start=G.t;SH.end=G.t+shRnd(S.r.shDurMin,S.r.shDurMax);G.nextMet=0;G.stats.showers++;snd(140,.6,'sawtooth',.05,-60);buzz([80,40,80])}
  if(SH.on&&G.t>=SH.end){SH.on=false;SH.next=G.t+shRnd(S.r.shGapMin,S.r.shGapMax);feedP('A chuva de meteoros passou','#a199bd')}
@@ -107,7 +128,7 @@ function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend
   if(!s.dead&&Math.hypot(m.x-s.x,m.y-s.y)<C.shipR+m.r){hurt(18);G.shake=10;m.life=0;floatT(s.x,s.y-20,'−18 casco','#ff5a4f');snd(100,.15,'sawtooth',.06,-40);buzz(60);metBreak(m,false);continue}
   for(const b of B){if(Math.abs(m.x-b.x)>b.cr+m.r||Math.abs(m.y-b.y)>b.cr+m.r)continue;if(Math.hypot(m.x-b.x,m.y-b.y)<b.cr+m.r){if(b.hk&&G.fluxT<=0)crack(b);m.life=0;metBreak(m,false);break}}}
  G.meteors=G.meteors.filter(m=>m.life>0);
- if(G.t>=G.dur)endRun(false)}
+}
 function fx(dt){const sh=G.ship;for(const q of G.parts){if(q.home){const dx=sh.x-q.x,dy=sh.y-q.y,d=Math.hypot(dx,dy);if(d<9||sh.dead){q.life=0;continue}q.sp=Math.min(900,q.sp*(1+3*dt));const k=Math.min(1,dt*9);q.vx+=(dx/d*q.sp-q.vx)*k;q.vy+=(dy/d*q.sp-q.vy)*k}else{q.vx*=.98;q.vy*=.98}q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt}
  if(G.P.magnet&&!sh.dead)for(const b of G.bodies)if(b.mg&&G.t-b.mg<.1&&Math.random()<.6){const a=rnd(0,6.28),r=b.R*rnd(.3,1);G.parts.push({x:b.x+Math.cos(a)*r,y:b.y+Math.sin(a)*r,vx:rnd(-20,20),vy:rnd(-20,20),life:1.2,max:1.2,c:b.rev?MATS[b.mat].c:'#9fdcff',s:3,home:true,sp:rnd(90,150)})}G.parts=G.parts.filter(q=>q.life>0);
  for(const t of G.texts){t.y-=30*dt;t.life-=dt}G.texts=G.texts.filter(t=>t.life>0);
