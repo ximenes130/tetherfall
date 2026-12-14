@@ -2,7 +2,7 @@
 
 ## Visão geral
 
-- `index.html` tem as telas em HTML (menu, hangar, configurações, resumo, briefing), carrega `css/jogo.css` e os scripts de `js/`.
+- `index.html` tem as telas em HTML (menu, hangar, configurações, resumo, briefing), carrega os estilos de `css/` e os scripts de `js/`.
 - Canvas 2D em tela cheia para o jogo. Three.js (r128, `vendor/`) é usado offscreen: naves e Doca 7 são renderizadas em WebGL e coladas no canvas 2D. O Hangar tem um segundo renderizador (`HG3`).
 - Sem dependências de runtime além do Three.js e das fontes. Sem build.
 
@@ -22,6 +22,8 @@ Camadas, na ordem de carga:
 | `contratos/` | cláusulas, quadro, execução e recompensa |
 | `cenario/` | biomas, céu, astros, estruturas, ambiente |
 | `main.js` | laço `frame`, `window.TF` e início do jogo |
+
+Ouvintes de eventos ficam em funções `init*()` de cada tela, chamadas por `main.js`; durante a carga só rodam declarações e preparo de dados. Todo acesso ao `localStorage` passa por `ldJ`/`svJ` (`js/nucleo/persistencia.js`).
 
 O mapa arquivo por arquivo está no `CLAUDE.md`. `npm run check` confere a sintaxe de cada arquivo, acusa arquivo de `js/` que o `index.html` não carrega e nome global declarado em dois arquivos (`scripts/check-globals.mjs`).
 

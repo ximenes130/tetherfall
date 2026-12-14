@@ -4,7 +4,8 @@ Formato: versões em `main` com tag `vX.Y.Z`. Datas no fuso de Brasília.
 
 ## Não publicado
 
-- **Código dividido em arquivos:** `index.html` ficou só com as telas; CSS em `css/jogo.css` e o script em 45 arquivos de `js/`, um assunto por arquivo, carregados em ordem. Sem mudança de comportamento.
+- **Código dividido em arquivos:** `index.html` ficou só com as telas; CSS em `css/` e o script em `js/`, um assunto por arquivo, carregados em ordem. Sem mudança de comportamento.
+- **Fronteiras:** utilitários em `js/nucleo/util.js`; todo acesso ao `localStorage` em `js/nucleo/persistencia.js`; ouvintes de eventos em funções `init*()` chamadas por `main.js`; CSS dividido em `base`, `hud`, `telas`, `hangar` e `arvore`, com estilo computado idêntico ao original em todas as telas.
 - **Checagens:** `npm run check` acusa arquivo de `js/` não carregado e nome global repetido entre arquivos. Teste novo confere que todos os arquivos locais carregam.
 - **Deploy:** copia `css/` e `js/` e acrescenta `?v=<commit>` aos endereços, contra cache misturado.
 

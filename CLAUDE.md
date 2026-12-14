@@ -15,7 +15,7 @@ CHROME_PATH=/usr/bin/google-chrome npm test   # usa um Chrome já instalado
 npm run build:site                 # gera _site/ como o deploy faria
 ```
 
-Não há build: o `index.html` carrega `css/jogo.css` e os arquivos de `js/` por `<script>`, em ordem. Abrir o arquivo direto (`file://`) funciona, mas o Three.js local só carrega via servidor; sem ele, o jogo tenta o CDN.
+Não há build: o `index.html` carrega os estilos de `css/` e os arquivos de `js/` por `<script>`, em ordem. Abrir o arquivo direto (`file://`) funciona, mas o Three.js local só carrega via servidor; sem ele, o jogo tenta o CDN.
 
 ## Ambientes e fluxo
 
@@ -33,34 +33,37 @@ Não há build: o `index.html` carrega `css/jogo.css` e os arquivos de `js/` por
 
 ## Arquitetura
 
-`index.html` tem só o HTML das telas e carrega `css/jogo.css` e 45 arquivos de `js/`, um assunto por arquivo. São **scripts clássicos** (sem `import`): as declarações de topo de todos os arquivos dividem o escopo global, e a ordem dos `<script>` no `index.html` é a ordem de execução. Three.js r128 fica em `vendor/`. Fontes do Google Fonts (Chakra Petch, Pixelify Sans).
+`index.html` tem só o HTML das telas e carrega 5 arquivos de `css/` e 48 de `js/`, um assunto por arquivo. São **scripts clássicos** (sem `import`): as declarações de topo de todos os arquivos dividem o escopo global, e a ordem dos `<script>` no `index.html` é a ordem de execução. Three.js r128 fica em `vendor/`. Fontes do Google Fonts (Chakra Petch, Pixelify Sans).
 
 Onde está cada coisa (ordem de carga):
 
 | Arquivo | Conteúdo |
 |---|---|
-| `js/nucleo/config.js` | `KP`, `$`, canvas, `C`, `MATS`, flags e parâmetros (`DEF_F`, `DEF_R`, `S`, `FLAGS`, `PARS`) |
+| `js/nucleo/util.js` | `rnd`, `shRnd`, `fmt`, cores (`rgbOf`, `shc`), `cl01`, `sst` |
+| `js/nucleo/persistencia.js` | `KP` e `ldJ`/`svJ`: único acesso ao `localStorage` |
+| `js/nucleo/config.js` | `$`, canvas, `C`, `MATS`, flags e parâmetros (`DEF_F`, `DEF_R`, `S`, `FLAGS`, `PARS`) |
 | `js/dados/modulos.js` | módulos (`MODS`, `PU`, `XIC`), raridade (`RAR`), evoluções (`EVO`) |
 | `js/dados/naves.js` | árvores de módulos (`TREE_*`), as 6 naves (`SHIPS`) |
 | `js/nucleo/meta.js` | meta-progressão `M` e `saveM`, custos de nível |
 | `js/render/nave2d.js` | nave em 2D (`SHP`, `drawShip`) |
-| `js/jogo/auxiliares.js` | efeitos de módulo, ícones (`svgIc`), `rnd`, `fmt` |
+| `js/jogo/auxiliares.js` | efeitos de módulo (`magR`, `nanoCap`), níveis (`lvl`, `tLv`), `modsSummary`, `taxOf` |
+| `js/hud/icones.js` | ícones SVG (`svgIc`, `ICIMG`) |
 | `js/jogo/geometria.js` | polígonos, corpos (`mkBody`), materiais (`pickMat`, `value`) |
 | `js/jogo/estado.js` | `G`, `mode`, `newContract`, `newTurn`, `genSector` |
 | `js/jogo/efeitos.js` | som, vibração, `toast`, partículas |
-| `js/jogo/reboque.js` | cabo: `hook`, `release`, `crack`, `hurt` |
+| `js/jogo/reboque.js` | cabo e doca: `hook`, `release`, `crack`, `hurt`, `deliver`, `anchor` |
 | `js/jogo/armas.js` | tiro, feixe, pulso, investida, mísseis, `shatter` |
-| `js/jogo/piratas.js` | tipos (`PT`), ondas (`spawnWave`), destroços, `boom` |
-| `js/jogo/sorte.js` | sorte, `hitPirate`, `deliver`, `anchor`, caixas (`openBox`) |
+| `js/jogo/piratas.js` | tipos (`PT`), ondas (`spawnWave`), `hitPirate`, destroços, `boom` |
+| `js/jogo/sorte.js` | efeitos de sorte, contêineres (`openBox`) |
 | `js/jogo/socorro.js` | morte, reboque pago, reparo |
 | `js/jogo/entrada.js` | toque, teclado e mouse (`inp`, `readInput`, mira assistida) |
 | `js/jogo/simulacao.js` | `step(dt)`: física, cabo, piratas, doca; `fx` |
-| `js/telas/fluxo.js` | `show`, `setMode`, loja da doca |
+| `js/telas/fluxo.js` | `show`, `setMode`, loja da doca, botões de navegação |
 | `js/telas/resumo.js` | notas, `endRun`, resumo |
 | `js/telas/arvore.js` | árvore de módulos |
 | `js/telas/config.js` | ajuda e tela de configurações |
 | `js/telas/hangar.js` | `openHangar`, `paintHangar` |
-| `js/telas/anuncios.js` | anúncios simulados e telemetria (`T`) |
+| `js/telas/anuncios.js` | anúncios simulados, telemetria (`T`), sessão, CSV |
 | `js/telas/tela-cheia.js` | rotação, tela cheia |
 | `js/render/desenho.js` | estrelas, radar, tela de abertura |
 | `js/gen/estaleiro.js` | gerador procedural de naves (`GEN.generate`, `GEN.mkRng`, facções `GEN.FAC`) |
@@ -83,7 +86,9 @@ Onde está cada coisa (ordem de carga):
 | `js/cenario/estruturas.js` | estruturas distantes, fundo em cache (`scBG`) |
 | `js/cenario/cena.js` | `drawScene`, eventos e partículas de ambiente, cartões-postais |
 | `js/render/render.js` | `render()`: fundo, mundo, naves, HUD |
-| `js/main.js` | layout, `resize`, laço `frame`, `window.TF`, início |
+| `js/main.js` | layout, `resize`, laço `frame`, `window.TF`, chamada dos `init*()`, início |
+
+CSS, carregado nesta ordem: `css/base.css` (elementos e botões genéricos), `css/hud.css` (controles de toque, doca, toast, briefing), `css/telas.css` (início, ajuda, loja, anúncios, resumo, configurações, animações de sorte), `css/hangar.css` (hangar, quadro de contratos, pinturas), `css/arvore.css` (árvore de módulos, contêiner).
 
 Detalhes em `docs/arquitetura.md`. Regras de jogo em `docs/contratos.md` e `docs/identidade-visual.md`.
 
@@ -95,6 +100,8 @@ Detalhes em `docs/arquitetura.md`. Regras de jogo em `docs/contratos.md` e `docs
 - **Desempenho**: tudo que é estático é gerado uma vez (por setor ou por tamanho de tela) e guardado em cache no objeto do setor (`sec._bg`, `sec._hg` etc.). No quadro, só cópias de imagem.
 - **Cores reservadas**: ciano (gelo), lavanda (irídio), magenta (cristal), laranja (sucata) e amarelo (caixa) identificam minérios. Decoração não usa essas cores nas rochas.
 - **Um assunto por arquivo.** Código novo vai no arquivo do assunto (tabela acima). Arquivo novo exige um `<script src>` no `index.html` na posição certa da ordem de carga; `npm run check` acusa arquivo esquecido e nome global repetido entre arquivos.
+- **Ouvintes de eventos** ficam numa função `init*()` no arquivo da tela (`initHangar`, `initConfig` etc.), chamada por `main.js`. Durante a carga, só declarações e preparo de dados.
+- **CSS**: regra nova vai no arquivo do assunto. Uma regra que sobrescreve outra (mesma especificidade) tem de ficar no mesmo arquivo, depois, ou num arquivo carregado depois; vale também para blocos `@media`.
 - **Ordem de carga**: um arquivo só pode usar, **durante a carga**, o que arquivos anteriores já declararam. Dentro de funções chamadas depois, qualquer nome global serve. Ao mover código entre arquivos, mover para mais cedo é seguro; para mais tarde, confira se algo o usa na carga.
 - **Mudanças grandes**: edite por substituição exata de trechos únicos e confira a contagem de ocorrências. Depois rode `npm run check` e os testes.
 - **Ganchos de teste**: exponha em `window.TF` o que os testes precisarem.
