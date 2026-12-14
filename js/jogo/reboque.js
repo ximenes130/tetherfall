@@ -16,3 +16,11 @@ function throwDeliver(b){if(clOn('gelo')&&b.mat==='ice')iceFuel(b.m);if(b.mat===
  if(b.mat==='box'){G.boxQ++;G.stats.boxes++}if(b.mat==='wreck'){suc=wSuc(b);G.sucata+=suc;G.stats.wreckSuc+=suc;G.stats.wrecks++}
  v=payAdj(Math.round(v));G.credits+=v;G.tripAcc=(G.tripAcc||0)+v;G.stats.throwDel++;G.stats.throwCr+=v;G.stats.throwDist+=dist;removeBody(b);burst(C.dock.x,C.dock.y,26,'#22e6ff',200,.8,3);
  floatT(C.dock.x,C.dock.y-60,`ENTREGA À DISTÂNCIA${bon?` +${Math.round(bon*100)}%`:''}: ${clOn('cega')?'?':'+'+fmt(v)} cr${suc?` +${suc} sucata`:''}${b.mat==='box'?' · contêiner na doca':''}`,'#22e6ff');[660,880,1100].forEach((f,i)=>setTimeout(()=>snd(f,.12,'triangle',.05),i*80));buzz(40)}
+function deliver(){let tot=0,rare=false,suc=0;const nh=G.hooked.length,intact=S.f.damp&&nh>=2&&G.tripCracks===0;for(const h of G.hooked){h.rev=true;if(clOn('gelo')&&h.mat==='ice')iceFuel(h.m);if(h.mat==='cry')G.stats.cryD++;if(h.mat==='iri')G.stats.iriD++;if(h.mat==='box'){G.boxQ++;G.stats.boxes++}if(h.mat==='iri'||h.mat==='cry')rare=true;if(h.mat==='wreck'){suc+=wSuc(h);G.stats.wrecks++}tot+=value(h);const i=G.bodies.indexOf(h);if(i>=0)G.bodies.splice(i,1)}
+ G.hooked=[];if(intact){tot*=1+S.r.intact/100;G.stats.intact++;floatT(G.ship.x,G.ship.y-74,`ENTREGA INTACTA ×${String(1+S.r.intact/100).replace('.',',')}`,'#9ff6ff')}G.tripCracks=0;tot=payAdj(Math.round(tot));G.credits+=tot;G.tripAcc=(G.tripAcc||0)+tot;if(nh||tot)G.stats.trips.push(tot);floatT(G.ship.x,G.ship.y-30,clOn('cega')?'entregue':`+${fmt(tot)} cr`,'#22e6ff');if(suc>0){G.sucata+=suc;G.stats.wreckSuc+=suc;floatT(G.ship.x,G.ship.y-52,`+${suc} sucata`,'#ffb070')}
+ snd(rare?990:740,.18,'triangle',.06,300);G.lastTot=tot;
+ if(S.f.evo&&!S.f.box){const e=evoReady();if(e){applyEvo(e);band(`EVOLUÇÃO · ${e.n.toUpperCase()}`,'#ffd166',2.4)}}
+ return tot}
+function anchor(){if(mode!=='play'||!G||!G.inDock||G.ship.dead)return;const s=G.ship;if(Math.hypot(s.vx,s.vy)>S.r.dockV){G.dockWarn=G.t;btnNo('bDock','Rápido demais: freie para ancorar','dockfast');return}
+ s.vx=s.vy=0;if(!clOn('gelo'))s.fuel=G.P.fuelMax;if(G.hooked.length)deliver();const tot=G.tripAcc||0;G.tripAcc=0;G.lastTot=tot;G.stats.anchors++;snd(440,.1,'triangle',.04,160);buzz(15);
+ if(G.boxQ>0)openBox();else openMods(tot)}

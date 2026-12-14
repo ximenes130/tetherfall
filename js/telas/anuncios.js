@@ -1,8 +1,8 @@
 /* ---------- anúncios simulados ---------- */
 const ADP={p1:'1 · Dobrar viagem',p2:'2 · Reboque grátis',p3:'3 · Reparo grátis',p4:'4 · Sorteio grátis',p5:'5 · Sucata extra',p7:'7 · Tempo extra'};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-let T={p:{},days:{},rev:0};try{Object.assign(T,JSON.parse(localStorage.getItem(KP+'tf_ads')||'{}'))}catch(e){}
-const saveT=()=>{try{localStorage.setItem(KP+'tf_ads',JSON.stringify(T))}catch(e){}};
+let T={p:{},days:{},rev:0};try{Object.assign(T,ldJ('tf_ads',{}))}catch(e){}
+const saveT=()=>{svJ('tf_ads',T)};
 const tP=p=>T.p[p]||(T.p[p]={o:0,v:0,a:0,f:0}),tD=()=>{const k=today();return T.days[k]||(T.days[k]={v:0,rev:0,sess:0})};
 const usd=v=>'US$ '+v.toFixed(v<1?3:2).replace('.',',');
 function adOk(p){if(!G||!S.f.ads||!S.f['ad'+p.slice(1)])return false;if(tD().v>=S.r.adDay)return false;return(G.adUse[p]||0)<(p==='p1'?S.r.ad1N:1)}

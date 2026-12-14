@@ -12,6 +12,5 @@ const ZT={1:{sm:.45,md:.85,big:[70,100],dr:12,sp:.25},2:{sm:.35,md:.75,big:[75,1
 function genSector(){let n=0,tries=0;while(n<170&&tries<9000){tries++;const x=rnd(150,C.WW-150),y=rnd(150,C.WH-150),d=dockD(x,y);if(d<420)continue;const T=ZT[zoneOf(d)],q=Math.random(),r=q<T.sm?rnd(18,32):q<T.md?rnd(34,56):rnd(T.big[0],T.big[1]);if(G.bodies.some(b=>Math.abs(b.x-x)<b.R+r+30&&Math.hypot(b.x-x,b.y-y)<b.R+r+30))continue;G.bodies.push(mkBody(rockPoly(r),x,y,rnd(-T.dr,T.dr),rnd(-T.dr,T.dr),rnd(0,6.28),rnd(-T.sp,T.sp),pickMat(r>60,d),false));n++}}
 function spawnBox(x,y,vx=0,vy=0){if(x==null){let t=0;do{x=rnd(150,C.WW-150);y=rnd(150,C.WH-150);t++}while(t<200&&(dockD(x,y)<1200||Math.random()>dockD(x,y)/5000))}
  const b=mkBody([[-24,-17],[24,-17],[24,17],[-24,17]],x,y,vx||rnd(-8,8),vy||rnd(-8,8),rnd(0,6.28),rnd(-.3,.3),'box',true);b.hp=b.hpMax=1e9;G.bodies.push(b);return b}
-const shRnd=(a,b)=>Math.min(a,b)+Math.random()*Math.abs(b-a);
 const cargoM=()=>G.hooked.reduce((a,b)=>a+b.m,0);
 

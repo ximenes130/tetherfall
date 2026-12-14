@@ -1,5 +1,3 @@
-const RGBC={},rgbOf=h=>RGBC[h]||(RGBC[h]=[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]);
-const shc=(c,f)=>`rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
 function facetPoly(o,base,ore,seed){const v=o.v,n=v.length,c=Math.cos(o.a||0),s=Math.sin(o.a||0),P=[],I=[],bc=rgbOf(base),oc=ore?rgbOf(ore):null,k=.5;
  for(const q of v){const x=q[0]*c-q[1]*s,y=q[0]*s+q[1]*c;P.push([o.x+x,o.y+y]);I.push([o.x+x*k+o.R*SL.x*.1,o.y+y*k+o.R*SL.y*.1])}
  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],ex=b[0]-a[0],ey=b[1]-a[1],el=Math.hypot(ex,ey)||1;let nx=ey/el,ny=-ex/el;if(nx*((a[0]+b[0])/2-o.x)+ny*((a[1]+b[1])/2-o.y)<0){nx=-nx;ny=-ny}
