@@ -1,4 +1,5 @@
 // Utilitários sem dependência: sorteio, formatação, cores e interpolação.
+// Expõe: rnd, fmt, shRnd, RGBC, rgbOf, shc, cl01, sst
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const fmt=n=>Math.round(n).toLocaleString('pt-BR');
 const shRnd=(a,b)=>Math.min(a,b)+Math.random()*Math.abs(b-a);

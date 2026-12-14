@@ -1,3 +1,5 @@
+// Notas do contrato, fim de contrato (endRun) e tela de resumo.
+// Expõe: GR, GRC, GRREP, gradeUp, runGrades, gChip, endRun, refreshSum
 const GR=['C','B','A','S','SS'],GRC=['#a199bd','#7fd8ff','#22e6ff','#ffd166','#ff5fd2'],GRREP=[0,3,6,10,15];
 const gradeUp=(v,th)=>{let g=0;for(let i=0;i<th.length;i++)if(v>=th[i])g=i+1;return g};
 function runGrades(){const st=G.stats,q=G.quota,ex=Math.max(0,(G.credits/q-1)*100),rare=st.cryD*2+st.iriD,inc=st.deaths+st.rescues;

@@ -1,3 +1,6 @@
+// Desenho de um quadro (render), dividido em camadas.
+// Expõe: render, drawField, drawBodies, drawTether, drawHostiles, drawPlayer, drawEffects, drawHudTop,
+//   drawMinimap, drawTouch, syncHud
 function render(){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#0a0812';ctx.fillRect(0,0,W,H);
  if(!G){drawStars();drawAttract();return}
  const s=G.ship,P=G.P;

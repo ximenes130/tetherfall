@@ -1,3 +1,5 @@
+// Astros: paleta, pintura e camadas (anéis, luas, fase).
+// Expõe: mkAP, jit, STT, astroPaint, astroSet, drawAstroSet
 function mkAP(r,at,B,top){const ap={hue:r.f(-22,22),sat:r.f(.72,1.28),val:r.f(.88,1.12),tk:r.f(0,1),lz:r.f(-.3,.72),mo:[]};
  if(at==='gas'||at==='gasg'){ap.bf=r.f(1.6,4.2);ap.bt=r.f(.6,2.1);ap.pol=r.c(.45);ap.sp=Array.from({length:r.i(1,3)},()=>[r.f(-.6,.6),r.f(-.65,.65),r.f(.07,.2)]);
   ap.ri=r.f(1.22,1.5);ap.ro=ap.ri+r.f(.4,.95);ap.rg=Array.from({length:r.i(1,3)},()=>[r.f(.15,.85),r.f(.015,.05)]);ap.ra=r.f(.5,1);ap.rf=r.f(.2,.36)}

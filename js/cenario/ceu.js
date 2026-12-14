@@ -1,3 +1,5 @@
+// Ruído e pintura do céu.
+// Expõe: mkNoise, skyPaint
 function mkNoise(seed){const r=GEN.mkRng(seed+'|nz'),p=new Uint8Array(512),g=new Float32Array(256);for(let i=0;i<256;i++){p[i]=i;g[i]=r()}for(let i=255;i>0;i--){const j=r.i(0,i),t=p[i];p[i]=p[j];p[j]=t}for(let i=0;i<256;i++)p[i+256]=p[i];
  const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=g[p[p[X]+Y]],b=g[p[p[X+1]+Y]],c=g[p[p[X]+Y+1]],d=g[p[p[X+1]+Y+1]];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
  const fbm=(x,y,o)=>{let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=vn(x*f+i*17.3,y*f-i*9.1)*a;n+=a;a*=.5;f*=2.03}return s/n};return{vn,fbm}}

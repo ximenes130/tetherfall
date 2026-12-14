@@ -1,3 +1,5 @@
+// Módulos da loja e da árvore, raridades e evoluções.
+// Expõe: MODS, PU, XIC, MI, RAR, SORTE, rollRar, EVO, evoReady, applyEvo
 const MODS=[
  {id:'cabo',c:60,n:'Cabo reforçado',d:'Peças trincam só com impactos 40% mais fortes.',f:P=>P.crackV*=1.4,ic:'<rect x="2" y="8" width="11" height="8" rx="4"/><rect x="11" y="8" width="11" height="8" rx="4"/>'},
  {id:'alcance',c:50,n:'Canhão longo',d:'Alcance dos tiros +30%.',f:P=>P.range*=1.3,ic:'<circle cx="12" cy="12" r="6.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'},

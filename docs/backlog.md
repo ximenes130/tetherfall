@@ -7,7 +7,7 @@ Pendências e ideias, em ordem sugerida. Marque `[x]` ao concluir e registre no 
 - [x] **Dividir o `index.html` em arquivos** (sem build): `css/` e `js/`, carregados em ordem.
 - [x] Modularização, fase 2 (fronteiras): `util.js`, `persistencia.js`, peças no arquivo certo, ouvintes em `init*()`, CSS em 5 arquivos por assunto.
 - [ ] Opcional: dividir `js/gen/estaleiro.js` (46 KB) em `gen/rng.js`, `gen/malha.js`, `gen/tipos.js`, `gen/faccoes.js`, mantendo `GEN.generate` e `GEN.mkRng`.
-- [ ] Modularização, fase 3 (legibilidade): cabeçalho de 2 a 4 linhas em cada arquivo (o que faz, o que expõe, que globais lê e escreve); quebrar `step()`, `render()` e `frame()` em etapas nomeadas; tabelas de dados (`FLAGS`, `PARS`, `MODS`, `CL`, `BIO`) com um item por linha.
+- [x] Modularização, fase 3 (legibilidade): cabeçalho com propósito e `Expõe:` conferido pelo `npm run check`; `step()`, `render()` e `frame()` em etapas nomeadas; tabelas de dados com um item por linha.
 - [ ] Registrar o porte da encomenda (`pt`) na telemetria de contratos e no CSV.
 - [ ] Testes de cláusulas com verificação de efeito (hoje só checam que rodam sem erro): deriva move a doca, volátil explode, frota troca a nave, sem reboque encerra o contrato, minas causam dano, gelo bloqueia o reabastecimento.
 

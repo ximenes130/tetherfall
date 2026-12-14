@@ -1,3 +1,6 @@
+// Piratas: tipos, composição e chegada das ondas, tiros, destroços, explosões e dano.
+// Expõe: PT, waveComp, waveDesc, spawnWave, boom, metBreak, efire, mfire, wreckPoly, spawnWreck, laserBlock,
+//   hitPirate
 const PT={
   scout:{n:'Batedor',pl:'Batedores',hp:3,r:12,spd:250,col:'#ff5a4f',bounty:10},
   laser:{n:'Caçador',pl:'Caçadores',hp:7,r:16,spd:200,col:'#ff9a3c',bounty:25},

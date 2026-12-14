@@ -1,3 +1,5 @@
+// Sorte: efeitos por raridade, contêiner pirata e abertura de contêineres.
+// Expõe: LT, luckFx, domLuck, luckyStart, luckyReveal, prizeCount, makePrize, boxTimers, openBox, initSorte
 const LT={1:{rings:1,parts:28,shake:4,vib:30,slow:0,notes:[880,1318]},2:{rings:2,parts:60,shake:8,vib:[30,40,50],slow:0,notes:[659,880,1046,1318]},3:{rings:3,parts:110,shake:13,vib:[40,40,90],slow:0,notes:[523,659,784,1046,1318,1568]}};
 function luckFx(x,y,tier,title,sub,col='#ffd166'){const L=LT[tier];for(let i=0;i<L.rings;i++)G.rings.push({x,y,r:8,life:.7+i*.3,max:.7+i*.3,c:col});burst(x,y,L.parts,col,160+tier*70,.7+tier*.2,2+tier*.6);if(tier>=2)burst(x,y,L.parts/2,'#fff3c4',140+tier*40,.8,3);
  G.shake=Math.max(G.shake,L.shake);buzz(L.vib);L.notes.forEach((f,i)=>setTimeout(()=>snd(f,.16+tier*.03,'triangle',.05),i*70));if(tier===3)setTimeout(()=>snd(2093,.5,'sine',.05,-200),L.notes.length*70);

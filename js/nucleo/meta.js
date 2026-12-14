@@ -1,3 +1,5 @@
+// Meta-progressão salva (M): reputação, sucata, naves, nível e custos.
+// Expõe: M0, M, bs, ensT, lvCost, MARCO, TC, lvReq, ndOn
 const M0=()=>({rep:0,suc:0,sel:'pardal',n:0,liv:['cinturao'],s:{pardal:{lv:1,un:1},mula:{lv:1,un:0},vespa:{lv:1,un:0},ariete:{lv:1,un:0},broca:{lv:1,un:0},cargueiro:{lv:1,un:0}}});
 let M=M0();try{const m=ldJ('tf_meta',null);if(m){const b=M0(),bs=b.s;M=Object.assign(b,m);M.s=Object.assign(bs,m.s||{})}for(const k in M.s)if(!M.s[k].tree)M.s[k].tree=[];if(M.suc==null)M.suc=0;}catch(e){}
 const ensT=()=>{for(const k in M.s)if(!M.s[k].tree)M.s[k].tree=[]};const saveM=()=>{ensT();svJ('tf_meta',M)};

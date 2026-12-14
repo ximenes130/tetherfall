@@ -1,3 +1,6 @@
+// Configuração: canvas, constantes do mundo (C), materiais, flags e parâmetros ajustáveis (S, FLAGS, PARS).
+// Expõe: $, cv, ctx, W, H, DPR, VS, rotOk, uid, isTouch, C, MATS, wSuc, DEF_F, FORCE_HANGAR, DEF_R, S, RM,
+//   FLAGS, FGH, PARS, saveS
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,VS=1,rotOk=false,uid=0;

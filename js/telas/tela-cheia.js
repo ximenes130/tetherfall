@@ -1,3 +1,5 @@
+// Aviso de rotação, tela cheia e pausa ao trocar de aba.
+// Expõe: checkRot, fsEl, inFrame, fsOK, ownUrl, paintFs, openOwn, toggleFs, initTela
 function checkRot(){const need=isTouch&&H>W&&!rotOk&&mode==='play';$('ovRot').classList.toggle('show',need)}
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 let inFrame=false;try{inFrame=window.self!==window.top}catch(_){inFrame=true}

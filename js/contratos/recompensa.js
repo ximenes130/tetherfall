@@ -1,3 +1,5 @@
+// Fim do contrato: telemetria, recompensa por PR e porte, ficha do resumo.
+// Expõe: clEnd, clReward, clSum
 function clEnd(ok,og){const c=G.cl||{pr:0,lv:1,cl:[],fav:[]},out={};
  if(!ok&&clOn('adiant')){const d=Math.min(M.rep,25);M.rep-=d;out.debt=d}
  T.ct=T.ct||[];T.ct.push({pr:c.pr,lv:c.lv,cl:c.cl.join('+'),fav:c.fav.join('+'),ok,og,cause:ok?'':G.forceFail?'nave destruída':'cota',pick:c.pick||0});if(T.ct.length>300)T.ct.shift();saveT();

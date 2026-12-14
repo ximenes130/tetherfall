@@ -1,3 +1,5 @@
+// Fogo facetado dos meteoros.
+// Expõe: FIREC, meteorFire
 const FIREC=['#ffe08a','#ffb43a','#ff7a1e','#ff4a14','#c4201a','#6a1010'];
 function meteorFire(m,t){const sp=Math.hypot(m.vx,m.vy)||1,dx=m.vx/sp,dy=m.vy/sp,px=-dy,py=dx,r=m.r,Lt=r*3.2+Math.min(150,sp*.16),N=6,sd=m.fs??(m.fs=Math.random()*100),dt=Math.min(.05,Math.max(0,t-(m.lt??t)));m.lt=t;
  const P=[];for(let i=0;i<=N;i++){const k=i/N,j=1+.22*Math.sin(t*23+i*2.1+sd)+.12*Math.sin(t*37+i*3.7),w=i===N?0:r*1.3*Math.pow(1-k,.7)*j,wob=r*.3*Math.sin(t*9+i*1.3+sd)*k;P.push([m.x-dx*Lt*k+px*wob,m.y-dy*Lt*k+py*wob,w])}

@@ -25,6 +25,8 @@ Camadas, na ordem de carga:
 
 Ouvintes de eventos ficam em funções `init*()` de cada tela, chamadas por `main.js`; durante a carga só rodam declarações e preparo de dados. Todo acesso ao `localStorage` passa por `ldJ`/`svJ` (`js/nucleo/persistencia.js`).
 
+Cada arquivo de `js/` abre com uma linha de propósito e `// Expõe:` com seus nomes de topo, conferida pelo `npm run check`. `step()` e `render()` são sequências de etapas nomeadas (`stepShip`, `drawField` etc.), cada uma recebendo só o que usa.
+
 O mapa arquivo por arquivo está no `CLAUDE.md`. `npm run check` confere a sintaxe de cada arquivo, acusa arquivo de `js/` que o `index.html` não carrega e nome global declarado em dois arquivos (`scripts/check-globals.mjs`).
 
 No deploy, `scripts/build-site.sh` acrescenta `?v=<commit>` aos endereços de `js/` e `css/`, para o cache do GitHub Pages não misturar arquivos de versões diferentes.

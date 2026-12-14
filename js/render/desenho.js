@@ -1,4 +1,5 @@
-/* ---------- desenho ---------- */
+// Desenho básico no canvas: estrelas, polígonos, setas de borda, barras, radar e tela de abertura.
+// Expõe: stars, drawStars, poly, edgeArrow, bar, RAD, drawRadar, ATR, drawAttract
 const stars=[0,1,2].map(l=>Array.from({length:90},()=>({x:Math.random()*2000,y:Math.random()*2000,s:.6+l*.5,f:.15+l*.25})));
 function drawStars(){for(const L of stars)for(const st of L){const x=((st.x-cam.x*st.f)%W+W)%W,y=((st.y-cam.y*st.f)%H+H)%H;ctx.fillStyle=`rgba(200,215,255,${.25+st.s*.25})`;ctx.fillRect(x,y,st.s,st.s)}}
 function poly(b){ctx.beginPath();const c=Math.cos(b.a),s=Math.sin(b.a);b.v.forEach((p,i)=>{const x=b.x+p[0]*c-p[1]*s,y=b.y+p[0]*s+p[1]*c;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath()}

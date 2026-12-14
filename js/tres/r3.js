@@ -1,4 +1,6 @@
-/* ---------- Three.js ---------- */
+// R3: naves 3D renderizadas em WebGL offscreen e coladas no canvas 2D.
+// Expõe: R3, r3Load, r3Ready, r3Tex, r3Init, r3FitText, r3Decal, r3Mesh, r3Tpl, r3Q, shipDraw, pir3, atrPir,
+//   r3Flush
 const R3={ok:false,fail:false,loading:false,q:[],tpl:new Map(),last:new Map(),made:0};
 function r3Load(){if(R3.ok||R3.loading||R3.fail)return;R3.loading=true;if(window.THREE){r3Init();return}const s=document.createElement('script');s.src='vendor/three.min.js';s.onload=r3Init;s.onerror=()=>{const c=document.createElement('script');c.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';c.onload=r3Init;c.onerror=()=>{R3.fail=true;R3.loading=false};document.head.appendChild(c)};document.head.appendChild(s)}
 const r3Ready=()=>{if(R3.ok)return true;if(S.f.n3d)r3Load();return false};

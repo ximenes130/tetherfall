@@ -1,4 +1,5 @@
-/* ---------- cenário procedural por setor (só visual) ---------- */
+// Biomas, sorteio do cenário do setor (mkVis) e luz do setor.
+// Expõe: BIO, BIOK, APAL, SL0, scOn, mkVis, sceneSync
 const BIO={
  gelo:{n:'Campo de gelo',bg:[6,10,22],sky:['#2f6fd0','#8fd0ff','#e8f6ff'],cap:.2,th:.4,sc:2.2,an:1,rock:['#8b98a6','#3b4652'],astro:['moon','icerock','none'],part:'glitter',pc:'#e8f6ff',ev:['aurora','comet'],lc:'#e6f2ff',rim:'#9fd8ff',star:'#cfe8ff',det:'ice',st:['ring','station'],stn:[0,1],rk:[9,13,.8,1,1.25],stars:1.2},
  nebulosa:{n:'Nebulosa densa',bg:[12,5,20],sky:['#ff2bd6','#7b2cff','#22e6ff'],cap:.3,th:.28,sc:1.8,an:1,rock:['#706478','#2f2638'],astro:['star','hole','none'],part:'dust',pc:'#ffb8f0',ev:['lightning','comet'],lc:'#ffe6f6',rim:'#ff4fd8',star:'#ffd6f4',det:'vein',st:['station'],stn:[0,1],rk:[7,11,.62,1,1.3],stars:.8,hd:['#fff2d0','#ff7a3d','#ff2bd6']},

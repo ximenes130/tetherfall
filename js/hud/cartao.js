@@ -1,3 +1,5 @@
+// Cartão do HUD e arcos de casco e combustível em volta da nave.
+// Expõe: HUDI, HUDP, hudIc, icD, sz, hudCard, lowArcs
 const HUDI={},HUDP={casco:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',comb:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',cota:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9h-3.2a1.8 1.8 0 0 0 0 3.6h1.4a1.8 1.8 0 0 1 0 3.6H9.5M12 7v1.8M12 16.2V18"/>',carga:'<path d="M12 2v9"/><path d="M12 11a4.5 4.5 0 1 1-4.5 4.5"/><path d="M8.5 2h7"/>',nano:'<circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',sorte:'<path d="M12 12C9 7 4 9 6 13c2 3 6-1 6-1zm0 0c5-3 3-8-1-6-3 2 1 6 1 6zm0 0c3 5 8 3 6-1-2-3-6 1-6 1zm0 0c-5 3-3 8 1 6 3-2-1-6-1-6z"/>'};
 function hudIc(k,col){const key=k+col;let im=HUDI[key];if(!im){im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgIc({ic:HUDP[k]},col));HUDI[key]=im}return im}
 const icD=(k,col,x,y,sz=14)=>{const im=hudIc(k,col);if(im.complete&&im.naturalWidth)ctx.drawImage(im,x,y,sz,sz)};

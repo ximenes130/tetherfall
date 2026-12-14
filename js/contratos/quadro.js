@@ -1,3 +1,5 @@
+// Quadro de contratos: porte da encomenda, cota, ofertas e desenho do quadro.
+// Expõe: QT, offerQuota, mkOffer, mkBoard, board, clIc, paintBoard
 const QT={
   peq:{n:'Pequena',w:[25,5],a:.6,b:.8,k:.8,c:'#7fd8ff',ic:'▼'},
   pad:{n:'Padrão',w:[40,25],a:.9,b:1.2,k:1,c:'#f1ecff',ic:''},

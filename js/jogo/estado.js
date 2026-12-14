@@ -1,4 +1,5 @@
-/* ---------- estado ---------- */
+// Estado da partida (G): novo contrato, novo turno e geração do setor.
+// Expõe: G, mode, setFrom, cam, newContract, newTurn, ZT, genSector, spawnBox, cargoM
 let G=null,mode='start',setFrom='start';
 const cam={x:C.dock.x,y:C.dock.y};
 function newContract(){if(!sessOn&&typeof tD==='function'){sessOn=true;tD().sess++;saveT()}const sid=SHIPS[M.sel]&&M.s[M.sel].un?M.sel:'pardal';sanitizeAlt(sid);G={turn:1,sucata:0,tree:(M.s[sid].tree||[]).slice(),evoSeen:[],shipId:sid,shipLv:M.s[sid].lv,quota:Math.max(50,Math.round(S.r.quota*S.turnDur/360/50)*50)};clStart(sid);TREE=SHIPS[G.shipId].tree;TNODES=TREE.flatMap(t=>t.nodes);saveM();r3Purge();ntReset();newTurn();clAfter();briefShow()}

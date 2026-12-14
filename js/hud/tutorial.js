@@ -1,3 +1,5 @@
+// Dicas de controle no primeiro contrato e botão de ancorar.
+// Expõe: keyCap, coachLbl, TUT_D, tutStep, drawCoach, dockBtn
 function keyCap(x,y,t,on){ctx.font='700 11px "Chakra Petch",sans-serif';const w=Math.max(20,ctx.measureText(t).width+10);ctx.fillStyle=on?'#22e6ff':'#0a0812cc';ctx.fillRect(x,y,w,20);ctx.strokeStyle='#22e6ff';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,19);ctx.fillStyle=on?'#0a0812':'#f1ecff';ctx.textAlign='center';ctx.fillText(t,x+w/2,y+14);ctx.textAlign='left';return w}
 function coachLbl(x,y,t,al='center'){ctx.font='700 12px "Chakra Petch",sans-serif';ctx.textAlign=al;const w=ctx.measureText(t).width;const bx=al==='center'?x-w/2:al==='right'?x-w:x;ctx.fillStyle='#0a0812cc';ctx.fillRect(bx-6,y-13,w+12,18);ctx.fillStyle='#22e6ff';ctx.fillText(t,x,y);ctx.textAlign='left'}
 const TUT_D={move:2.5,shoot:6,hook:8,dock:14};

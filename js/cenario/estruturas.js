@@ -1,3 +1,5 @@
+// Estruturas distantes e fundo do setor em cache.
+// Expõe: structPaint, scBG
 function structPaint(sd,V,sz){const B=V.B,r=GEN.mkRng(sd.sd),dk=`rgb(${B.bg[0]*2+16},${B.bg[1]*2+15},${B.bg[2]*2+22})`,lc=rgbOf(B.lc),lit=a=>`rgba(${lc},${a})`;
  if(sd.k==='ring'){const w=sz*2.6,h=sz*.8,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),Rr=sz*4,cx=w/2,cy=h*.8+Rr,th=sz*.09,A=.31,brk=[];for(let i=0;i<r.i(1,3);i++){const a=r.f(-A,A);brk.push([a,a+r.f(.015,.05)])}
   const on=a=>!brk.some(([b0,b1])=>a>b0&&a<b1),la=a=>Math.max(0,Math.sin(a)*V.lx-Math.cos(a)*V.ly),P=(q,a)=>[cx+Math.sin(a)*q,cy-Math.cos(a)*q];x.lineCap='butt';

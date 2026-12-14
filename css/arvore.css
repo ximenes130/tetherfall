@@ -1,3 +1,4 @@
+/* Árvore de módulos e slots do contêiner. Carregado por último. */
 
 .tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
 .tlay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:14px;margin-top:10px;align-items:start}

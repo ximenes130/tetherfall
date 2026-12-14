@@ -1,4 +1,6 @@
-/* ---------- anúncios simulados ---------- */
+// Anúncios simulados, telemetria de anúncios e contratos, sessão e exportação em CSV.
+// Expõe: ADP, today, T, saveT, tP, tD, usd, adOk, adOffer, adRun, showAd, adTick, adClose, paintModAds,
+//   adSumTxt, paintSumAds, paintAdTel, DL, sessOn, initAnuncios
 const ADP={p1:'1 · Dobrar viagem',p2:'2 · Reboque grátis',p3:'3 · Reparo grátis',p4:'4 · Sorteio grátis',p5:'5 · Sucata extra',p7:'7 · Tempo extra'};
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let T={p:{},days:{},rev:0};try{Object.assign(T,ldJ('tf_ads',{}))}catch(e){}

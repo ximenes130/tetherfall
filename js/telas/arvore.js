@@ -1,3 +1,6 @@
+// Árvore de módulos: estado dos nós, compra, troca e desenho.
+// Expõe: tsel, tTab, TBR, TANC, treeBranches, altGroup, sanitizeAlt, nodeState, paintTree, drawTreeBP,
+//   initArvore
 let tsel=null,tTab=0;
 const TBR=(t,i)=>t.b==='Sorte'?'sorte':t.b==='Sensores'?'sens':t.b==='Nave'?'nave':i===0?'arma':'aux';
 const TANC={arma:{a:[15,0],p:[80,12]},aux:{a:[-11,0],p:[72,88]},nave:{a:[0,7],p:[88,50]},sorte:{a:[2,-6],p:[14,34]},sens:{a:[-5,-7],p:[16,74]}};

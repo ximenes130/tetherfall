@@ -1,4 +1,6 @@
-/* ---------- identidade visual: naves 3D em tempo real, pinturas, setores e mundo low poly ---------- */
+// Identidade visual: pinturas, especificação das naves 3D, setor procedural, briefing e chefe.
+// Expõe: KAI, LIV, SHIP3D, PIR3D, PIRF, hullSeed, livOf, shipSpec, pirSpec, specKey, GV, SECN, NEB, ROCKP,
+//   BRIEF, mkSector, nextSec, briefShow, bossIntro
 const KAI='Kaiden Orbital';
 const LIV=[['cinturao',0],['rebeldes',50],['cacadores',80],['coalizao',120],['neon',160],['corp',220]];
 const SHIP3D={pardal:{tipo:'cacador'},mula:{tipo:'cargueiro',k:.5},vespa:{tipo:'interceptador'},ariete:{tipo:'bombardeiro',drill:1},broca:{tipo:'batedor',drill:1},cargueiro:{tipo:'cargueiro'}};

@@ -1,3 +1,5 @@
+// Notificações sem obstruir a tela: feed, faixa de eventos e botão negado.
+// Expõe: NT, feedP, band, btnNo, ntReset, drawBand, drawFeed
 const NT={feed:[],band:null,seen:{}};
 function feedP(txt,col='#f1ecff',key=txt){if(!G||mode!=='play'){toast(txt);return}const f=NT.feed.find(x=>x.key===key&&G.t-x.t0<3.2);if(f){f.n++;f.t0=G.t;f.txt=txt;return}NT.feed.unshift({txt,col,key,t0:G.t,n:1});if(NT.feed.length>4)NT.feed.length=4}
 function band(txt,col='#22e6ff',dur=1.8,crit){if(!G){toast(txt);return}NT.band={txt,col,t0:G.t,dur,crit};if(crit)buzz(70)}

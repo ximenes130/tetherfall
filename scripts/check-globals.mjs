@@ -40,6 +40,7 @@ const err = m => { ok = false; console.error('ERRO ' + m); };
 for (const f of srcs) {
   const src = readFileSync(f, 'utf8'), { out, end } = depths(src);
   if (end !== 0) err(`${f}: chaves desbalanceadas (${end}); a checagem deste arquivo não é confiável`);
+  const own = [];
   src.split('\n').forEach((line, k) => {
     if (out[k] !== 0) return;
     const m = line.match(/^(?:const|let|var|class|(?:async )?function\*?)\s+(.*)/);
@@ -50,9 +51,17 @@ for (const f of srcs) {
     for (const n of names) {
       if (BAN.has(n)) err(`${f}: "${n}" colide com propriedade de window`);
       if (seen.has(n) && seen.get(n) !== f) err(`"${n}" declarado em ${seen.get(n)} e ${f}`);
-      seen.set(n, f);
+      seen.set(n, f); own.push(n);
     }
   });
+  // Cabeçalho: a linha "// Expõe:" (e continuações "//   ") lista exatamente os nomes de topo do arquivo.
+  const L = src.split('\n'), h = L.findIndex(l => l.startsWith('// Expõe:'));
+  if (h < 0 || h > 3) { err(`${f}: falta a linha "// Expõe:" no cabeçalho`); continue; }
+  let txt = L[h].slice(9); for (let i = h + 1; L[i]?.startsWith('//   '); i++) txt += ' ' + L[i].slice(2);
+  const decl = txt.trim() === '(nada)' ? [] : txt.split(',').map(x => x.trim()).filter(Boolean);
+  const miss = own.filter(n => !decl.includes(n)), extra = decl.filter(n => !own.includes(n));
+  if (miss.length) err(`${f}: cabeçalho não lista ${miss.join(', ')}`);
+  if (extra.length) err(`${f}: cabeçalho lista ${extra.join(', ')}, que não está declarado no arquivo`);
 }
 console.log(`${ok ? 'ok' : 'falhou'}: ${seen.size} nomes globais em ${srcs.length} arquivos`);
 process.exit(ok ? 0 : 1);

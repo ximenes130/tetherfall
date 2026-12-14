@@ -1,4 +1,5 @@
-/* ---------- Quadro de contratos: cláusulas de risco, condições favoráveis e Pontos de Risco ---------- */
+// Cláusulas de risco (CL), condições favoráveis (FAV), exclusões e Pontos de Risco.
+// Expõe: CL, FAV, CLX, CLF, PRK, ROM, lvOfPR, clOn, favOn, DOCK0, quotaBase
 const CL={
  deriva:{n:'Doca à deriva',s:'A doca orbita devagar pelo setor',pr:2,ic:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5"/>'},
  volatil:{n:'Carga volátil',s:'Cristal rebocado por 30 s ou trincado explode',pr:2,ic:'<path d="M12 3l5 6-5 12-5-12z"/><path d="M19 3l2-1M5 3L3 2M21 8h2M1 8h2"/>'},

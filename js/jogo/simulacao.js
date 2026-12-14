@@ -1,4 +1,6 @@
-/* ---------- simulação ---------- */
+// Simulação de um passo da partida (step), dividida em etapas, e partículas (fx).
+// Expõe: step, stepShip, stepBodies, stepContact, stepDock, stepShots, stepPirates, stepEnemyFire,
+//   stepMeteors, fx
 function step(dt,I){const s=G.ship,P=G.P,B=G.bodies;if(G.towPend&&G.t>=G.towPend.at){openTow();return}G.t+=dt;G.dtL=dt;stepClauses(dt);s.touch=false;s.thr=0;s.brk=false;
  if(s.dead>0){s.dead-=dt;if(s.dead<=0&&G.forceFail){endRun(false);return}if(s.dead<=0)Object.assign(s,{x:C.dock.x,y:C.dock.y,vx:0,vy:0,fuel:P.fuelMax,hull:Math.round(P.hullMax*.4),dead:0})}
  stepShip(dt,I,s,P,B);stepBodies(dt,P,B);stepContact(dt,s,P,B);stepDock(dt,s,P);stepShots(dt,I,s,P,B);stepPirates(dt,s,P);stepEnemyFire(dt,s,P,B);stepMeteors(dt,s,B);

@@ -1,3 +1,4 @@
+/* HUD em HTML: botões de toque, ancorar, socorro, reparo, toast, briefing e dicas de controle. */
 
 .btns{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;gap:10px;z-index:2}
 #bHook{grid-column:span 2;min-height:62px;border-color:var(--acc);font-size:16px}

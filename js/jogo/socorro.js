@@ -1,3 +1,6 @@
+// Socorro: morte da nave, reboque pago e reparo do casco.
+// Expõe: killShip, salvage, payTow, openTow, towCost, rescue, doRescue, repCost, repair, paintRep,
+//   initSocorro
 function killShip(){const s=G.ship;burst(s.x,s.y,40,'#ffb000',220,1,3);G.shake=14;snd(70,.5,'sawtooth',.08,-30);buzz(120);
  const tc=towCost(s.x,s.y)+10,salv=salvage();for(const h of G.hooked)h.hk=false;G.hooked=[];G.bin=0;G.binT=0;G.stats.deaths++;s.dead=1.4;if(clOn('semrb')){G.forceFail=true;band('NAVE PERDIDA · CONTRATO ENCERRADO','#ff5a4f',2.5,true);return}
  if(adOk('p2')){G.towPend={kind:'dead',tc,salv,at:G.t+.7};adOffer('p2','d'+G.stats.deaths)}else payTow('dead',tc)}

@@ -1,3 +1,6 @@
+// Armas: tiro, arpão, feixe, pulso, investida, mísseis guiados, crítico e quebra de rochas.
+// Expõe: inPoly, dronePos, critRoll, splash, magCollect, fire, msMouse, msLock, msSteer, beamStep, pulseFire,
+//   dashFire, ram, fire0, shatter
 function inPoly(b,x,y){const q=toLocal(b,x,y),v=b.v;let pos=false,neg=false;for(let i=0;i<v.length;i++){const a=v[i],c=v[(i+1)%v.length],cr=(c[0]-a[0])*(q[1]-a[1])-(c[1]-a[1])*(q[0]-a[0]);if(cr>0)pos=true;else if(cr<0)neg=true;if(pos&&neg)return false}return true}
 function dronePos(i){const s=G.ship,a=G.t*2.2+i*6.283/Math.max(1,G.drones);return[s.x+Math.cos(a)*36,s.y+Math.sin(a)*36]}
 function critRoll(sh){if(!S.f.crit)return 1;if(sh.cr!=null)return sh.cr;const ch=(S.r.crit+(G.P.critB||0)+SORTE()*.1)/100;sh.cr=Math.random()<ch?S.r.critMult:1;if(sh.cr>1){burst(sh.x,sh.y,10,'#ffd166',170,.4,3);floatT(sh.x,sh.y-8,'CRÍTICO','#ffd166');snd(1760,.06,'triangle',.04,400);G.stats.crits++}return sh.cr}

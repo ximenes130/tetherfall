@@ -1,3 +1,5 @@
+// HG3: cena 3D do Hangar (plataforma, cidade, outdoors) e escolha de pintura.
+// Expõe: HG3, hg3Init, hg3Ship, hg3Draw, hullInfo, paintLiv, r3Purge
 let HG3=null;
 function hg3Init(){const H={};const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(1);H.ren=ren;const sc=new THREE.Scene();H.sc=sc;
  sc.background=r3Tex(512,256,x=>{const gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#030208');gr.addColorStop(.5,'#0d0620');gr.addColorStop(.72,'#2a0b3d');gr.addColorStop(1,'#07040d');x.fillStyle=gr;x.fillRect(0,0,512,256);

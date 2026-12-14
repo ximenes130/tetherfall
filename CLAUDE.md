@@ -57,7 +57,7 @@ Onde está cada coisa (ordem de carga):
 | `js/jogo/sorte.js` | efeitos de sorte, contêineres (`openBox`) |
 | `js/jogo/socorro.js` | morte, reboque pago, reparo |
 | `js/jogo/entrada.js` | toque, teclado e mouse (`inp`, `readInput`, mira assistida) |
-| `js/jogo/simulacao.js` | `step(dt)`: física, cabo, piratas, doca; `fx` |
+| `js/jogo/simulacao.js` | `step(dt)` em etapas: `stepShip`, `stepBodies`, `stepContact`, `stepDock`, `stepShots`, `stepPirates`, `stepEnemyFire`, `stepMeteors`; `fx` |
 | `js/telas/fluxo.js` | `show`, `setMode`, loja da doca, botões de navegação |
 | `js/telas/resumo.js` | notas, `endRun`, resumo |
 | `js/telas/arvore.js` | árvore de módulos |
@@ -85,8 +85,8 @@ Onde está cada coisa (ordem de carga):
 | `js/cenario/astros.js` | astros (`mkAP`, `astroPaint`, `astroSet`) |
 | `js/cenario/estruturas.js` | estruturas distantes, fundo em cache (`scBG`) |
 | `js/cenario/cena.js` | `drawScene`, eventos e partículas de ambiente, cartões-postais |
-| `js/render/render.js` | `render()`: fundo, mundo, naves, HUD |
-| `js/main.js` | layout, `resize`, laço `frame`, `window.TF`, chamada dos `init*()`, início |
+| `js/render/render.js` | `render()` em camadas: `drawField`, `drawBodies`, `drawTether`, `drawHostiles`, `drawPlayer`, `drawEffects`, `drawHudTop`, `drawMinimap`, `drawTouch`, `syncHud` |
+| `js/main.js` | layout, `resize`, laço `frame` (temporizadores em `tickTimers`), `window.TF`, chamada dos `init*()`, início |
 
 CSS, carregado nesta ordem: `css/base.css` (elementos e botões genéricos), `css/hud.css` (controles de toque, doca, toast, briefing), `css/telas.css` (início, ajuda, loja, anúncios, resumo, configurações, animações de sorte), `css/hangar.css` (hangar, quadro de contratos, pinturas), `css/arvore.css` (árvore de módulos, contêiner).
 
@@ -99,6 +99,9 @@ Detalhes em `docs/arquitetura.md`. Regras de jogo em `docs/contratos.md` e `docs
 - **Determinismo**: o que depende do setor sai da semente (`GEN.mkRng(seed+'|sufixo')`). Use um sufixo novo para cada fluxo de sorteio, para não alterar sorteios existentes.
 - **Desempenho**: tudo que é estático é gerado uma vez (por setor ou por tamanho de tela) e guardado em cache no objeto do setor (`sec._bg`, `sec._hg` etc.). No quadro, só cópias de imagem.
 - **Cores reservadas**: ciano (gelo), lavanda (irídio), magenta (cristal), laranja (sucata) e amarelo (caixa) identificam minérios. Decoração não usa essas cores nas rochas.
+- **Cabeçalho**: todo arquivo de `js/` começa com uma linha de propósito e `// Expõe:` com os nomes que ele declara no topo (continuação em `//   `). Ao criar, renomear ou remover um nome global, atualize a lista; `npm run check` recusa cabeçalho desatualizado.
+- **Funções longas em etapas**: `step()` e `render()` só chamam etapas nomeadas. Lógica nova entra na etapa do assunto; se não couber em nenhuma, crie outra e chame na ordem certa.
+- **Tabelas de dados** (`FLAGS`, `PARS`, `MODS`, `CL`, `BIO` etc.) têm um item por linha. Lógica continua compacta.
 - **Um assunto por arquivo.** Código novo vai no arquivo do assunto (tabela acima). Arquivo novo exige um `<script src>` no `index.html` na posição certa da ordem de carga; `npm run check` acusa arquivo esquecido e nome global repetido entre arquivos.
 - **Ouvintes de eventos** ficam numa função `init*()` no arquivo da tela (`initHangar`, `initConfig` etc.), chamada por `main.js`. Durante a carga, só declarações e preparo de dados.
 - **CSS**: regra nova vai no arquivo do assunto. Uma regra que sobrescreve outra (mesma especificidade) tem de ficar no mesmo arquivo, depois, ou num arquivo carregado depois; vale também para blocos `@media`.

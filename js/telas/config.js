@@ -1,3 +1,5 @@
+// Ajuda e tela de configurações (flags, parâmetros e opções).
+// Expõe: helpFrom, paintSet, tg, paintFlags, initConfig
 let helpFrom='start';
 function paintSet(){$('tDur').textContent=S.turnDur===180?'3:00 (rápido, cota pela metade)':'6:00 (padrão)';$('tAuto').textContent=S.autoBrake?'Ligado':'Desligado';$('tGrav').textContent=S.gravity?'Ligada':'Desligada';$('tHit').textContent=S.hitbox?'Sim':'Não';$('tSnd').textContent=S.sound?'Ligado':'Desligado';$('tShk').textContent=S.shakeOn?'Ligado':'Desligado';$('tVib').textContent=S.vib?'Ligada':'Desligada'}
 const tg=(id,fn)=>$(id).addEventListener('click',()=>{fn();saveS();paintSet()});

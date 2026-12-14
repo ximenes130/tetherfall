@@ -1,3 +1,4 @@
+/* Telas: início, ajuda, loja da doca, anúncios, resumo, configurações e animações de sorte. */
 
 .ov{position:fixed;inset:0;background:#0a0812ee;display:none;justify-items:center;align-items:start;z-index:5;padding:16px;overflow:auto;touch-action:auto}
 .ov.show{display:grid}

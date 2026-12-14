@@ -1,3 +1,6 @@
+// Cláusulas durante a partida: início, cobrador, mercado, correnteza, minas e tempestade.
+// Expõe: clStart, clPre, clAfter, tollState, mktK, payAdj, iceFuel, chainA, volBoom, stepClauses, flowBody,
+//   drawClW, solarFx
 function clStart(sid){C.dock.x=DOCK0.x;C.dock.y=DOCK0.y;const o=board()[M.bpick||0];G.cl={...o,pick:M.bpick||0};G.sec=mkSector(o.seed);G.quota=offerQuota(o);M.lbk=G.sec.vis.bk;
  if(o.cl.includes('frota')){const ids=SHIP_IDS.filter(x=>x!==sid);G.shipId=ids[Math.random()*ids.length|0];G.shipLv=5;G.tree=[];G.fleet=true}
  if(o.cl.includes('adiant'))G.quota=Math.round(G.quota*1.5/50)*50}

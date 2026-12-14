@@ -1,4 +1,5 @@
-/* ---------- loop ---------- */
+// Laço principal: layout dos controles, resize, frame, ganchos de teste (window.TF) e início.
+// Expõe: STK, layoutCtl, resize, last, tickTimers, frame
 const STK={x:0,y:0,r:58};
 function layoutCtl(){if(!isTouch)return;document.body.classList.add('touch');const sr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sar'))||0;STK.r=Math.max(46,Math.min(62,H*.15));STK.x=W-Math.max(18,sr)-STK.r-26;STK.y=H-Math.max(16,0)-STK.r-22;
  const R0=STK.r+56,pos={bHook:[-135,R0+4],bRel:[-95,R0+2],bBrake:[-175,R0]};for(const id in pos){const[a,r]=pos[id],el=$(id),rad=a*Math.PI/180;el.style.left=(STK.x+Math.cos(rad)*r)+'px';el.style.top=(STK.y+Math.sin(rad)*r)+'px'}}

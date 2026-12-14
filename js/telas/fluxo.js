@@ -1,4 +1,6 @@
-/* ---------- fluxo de telas ---------- */
+// Fluxo de telas (show, setMode), pausa e loja da doca.
+// Expõe: ovs, show, setMode, pause, resume, scl, r5, modCost, ri, rrCost, rollShop, openMods, paintShop,
+//   initFluxo
 const ovs=['ovStart','ovHelp','ovMods','ovBox','ovSum','ovTree','ovPause','ovSet','ovRot','ovAd','ovTow','ovHangar'];
 function show(id){for(const o of ovs)$(o).classList.toggle('show',o===id);const play=!id;$('ctl').style.display=play?'grid':'none';$('bPause').style.display=play?'block':'none'}
 function setMode(m){mode=m;show({start:'ovStart',help:'ovHelp',mods:'ovMods',box:'ovBox',sum:'ovSum',tree:'ovTree',pause:'ovPause',set:'ovSet',ad:'ovAd',tow:'ovTow',hangar:'ovHangar'}[m]||null);if(m==='set')paintAdTel();inp.joy=null;inp.aim=null;if(inp.mouse)inp.mouse.down=false;inp.brakeBtn=false;checkRot()}

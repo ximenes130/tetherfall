@@ -1,3 +1,5 @@
+// Cena do setor a cada quadro: fundo, eventos, partículas de ambiente, detalhes das rochas e cartões-postais.
+// Expõe: SCN, scRel, drawScene, drawAurora, scEvents, scFG, bodyDet, PCD, w, h, c
 const SCN={nx:{},ev:[],pk:'',parts:[],lt:0,spr:null};
 function scRel(){const kx=cam.x/C.WW-.5,ky=cam.y/C.WH-.5;return[kx<-.5?-.5:kx>.5?.5:kx,ky<-.5?-.5:ky>.5?.5:ky]}
 function drawScene(){const sec=G.sec,V=sec.vis,B=V.B,bg=scBG(sec),[kx,ky]=scRel(),t=G.t,amb=S.f.ambient&&!RM;

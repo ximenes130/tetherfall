@@ -1,4 +1,5 @@
-/* ---------- entrada ---------- */
+// Entrada: toque, mouse e teclado; mira automática e assistida.
+// Expõe: inp, s2w, pUp, bb, readInput, autoDir, assist, initEntrada
 const inp={keys:{},joy:null,aim:null,mouse:null,brakeBtn:false};
 const s2w=(sx,sy)=>[(sx-W/2)/VS+cam.x,(sy-H/2)/VS+cam.y];
 function pUp(e){if(e.pointerType==='mouse'&&inp.mouse)inp.mouse.down=false;if(inp.joy&&inp.joy.id===e.pointerId)inp.joy=null;if(inp.aim&&inp.aim.id===e.pointerId)inp.aim=null}

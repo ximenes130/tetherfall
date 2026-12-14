@@ -1,3 +1,5 @@
+// Doca 7 em 3D, renderizada uma vez por setor, e prévia 3D da árvore.
+// Expõe: STX0, STZ0, STW, STH, STPX, stationBuild, drawHangarSt, BP3, bp3Draw
 const STX0=-430,STZ0=-390,STW=720,STH=780,STPX=1.6;
 function stationBuild(sec){const T=THREE,ren=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});ren.setPixelRatio(1);ren.setSize(STW*STPX,STH*STPX,false);ren.setClearColor(0,0);ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
  const sc=new T.Scene(),own=[],r=GEN.mkRng(sec.seed+'|hangar');sc.add(new T.HemisphereLight(0xd8ccff,0x1a0a24,.42));

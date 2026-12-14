@@ -1,4 +1,6 @@
-/* ---------- ações ---------- */
+// Cabo e doca: prender, soltar, trincar, dano na nave, entregar e ancorar.
+// Expõe: removeBody, detach, harpHook, hurt, crack, candidate, hook, release, kinetic, throwDeliver, deliver,
+//   anchor
 function removeBody(b){const i=G.bodies.indexOf(b);if(i>=0)G.bodies.splice(i,1);detach(b)}
 function detach(b){const i=G.hooked.indexOf(b);if(i>=0)G.hooked.splice(i,1);b.hk=false;b.reel=0}
 function harpHook(b){const P=G.P,s=G.ship;if(G.hooked.length>=P.slots||b.m>P.maxFrag||cargoM()+b.m>P.cap)return false;b.hk=true;b.thrown=0;b.reel=Math.hypot(b.x-s.x,b.y-s.y);G.hooked.push(b);G.flags.hooked=true;floatT(b.x,b.y-b.R-6,'Arpoado!','#ffb070');snd(420,.08,'triangle',.05,-200);buzz(15);return true}

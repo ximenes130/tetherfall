@@ -1,4 +1,6 @@
-/* ---------- hangar ---------- */
+// Hangar: escolha da nave, desbloqueio, nível, início de contrato e pinturas.
+// Expõe: hgSel, hgPv, hgMid, openHangar, reqBest, hgNodes, hgLvSel, hgLvTxt, paintHangar, hgStep,
+//   paintFinish, drawHangar, initHangar
 let hgSel='pardal',hgPv=false,hgMid=false;
 function openHangar(mid){hgMid=!!mid;hgSel=hgMid?G.shipId:M.s[M.sel]&&M.s[M.sel].un?M.sel:'pardal';hgPv=false;['hgPrev','hgNext','hgDots','hgBack'].forEach(k=>$(k).style.display=hgMid?'none':'');paintHangar();setMode('hangar');snd(440,.1,'triangle',.04,200)}
 const reqBest=r=>Math.max(...r.any.map(k=>M.s[k].un?M.s[k].lv:0));const canUnlock=id=>{const r=SHIPS[id].req;return!!r&&reqBest(r)>=r.lv&&M.rep>=r.rep};
