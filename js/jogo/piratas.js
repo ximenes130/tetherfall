@@ -1,4 +1,9 @@
-const PT={scout:{n:'Batedor',pl:'Batedores',hp:3,r:12,spd:250,col:'#ff5a4f',bounty:10},laser:{n:'Caçador',pl:'Caçadores',hp:7,r:16,spd:200,col:'#ff9a3c',bounty:25},missile:{n:'Fragata',pl:'Fragatas',hp:14,r:24,spd:140,col:'#e0559a',bounty:50},boss:{n:'Couraçado',pl:'Couraçados',hp:40,r:40,spd:95,col:'#ff3355',bounty:150}};
+const PT={
+  scout:{n:'Batedor',pl:'Batedores',hp:3,r:12,spd:250,col:'#ff5a4f',bounty:10},
+  laser:{n:'Caçador',pl:'Caçadores',hp:7,r:16,spd:200,col:'#ff9a3c',bounty:25},
+  missile:{n:'Fragata',pl:'Fragatas',hp:14,r:24,spd:140,col:'#e0559a',bounty:50},
+  boss:{n:'Couraçado',pl:'Couraçados',hp:40,r:40,spd:95,col:'#ff3355',bounty:150}
+};
 function waveComp(n,z){const cnt=Math.min(7,1+Math.floor(n/2)+(z-1)),t=[];if(n>=6)t.push('boss');while(t.length<cnt){const r=Math.random();t.push(n>=4&&r<.22+.03*n?'missile':n>=2&&r<.62?'laser':'scout')}return t}
 function waveDesc(t){const c={};for(const k of t)c[k]=(c[k]||0)+1;return['boss','missile','laser','scout'].filter(k=>c[k]).map(k=>`${c[k]} ${c[k]>1?PT[k].pl:PT[k].n}`).join(', ')}
 function spawnWave(){const s=G.ship,n=G.pendingN,k=1+.15*(n-1),z=zoneOf(dockD(s.x,s.y));G.pending.forEach((t,i)=>{const T=PT[t],an=rnd(0,6.28),d=rnd(650,850);const hp=Math.ceil(T.hp*k);

@@ -13,7 +13,12 @@ const CL={
  mercado:{n:'Mercado volátil',s:'O preço de cada minério oscila ao vivo',pr:2,ic:'<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/>'},
  solar:{n:'Tempestade solar',s:'Pulsos desligam radar, escudo e armas por 3 s',pr:2,ic:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'},
  gelo:{n:'Combustível de gelo',s:'A doca não reabastece; gelo entregue vira combustível',pr:2,ic:'<path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/>'}};
-const FAV={rico:{n:'Veio rico',s:'Mais cristal e irídio no setor',ic:'<path d="M6 3h12l4 6-10 12L2 9z"/>'},fluxo:{n:'Fluxo fácil',s:'O Fluxo enche com 2 quebras a menos',ic:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'},subs:{n:'Combustível subsidiado',s:'Motor e freio gastam 30% menos',ic:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>'},desc:{n:'Loja com desconto',s:'Módulos da loja 20% mais baratos',ic:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>'}};
+const FAV={
+  rico:{n:'Veio rico',s:'Mais cristal e irídio no setor',ic:'<path d="M6 3h12l4 6-10 12L2 9z"/>'},
+  fluxo:{n:'Fluxo fácil',s:'O Fluxo enche com 2 quebras a menos',ic:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'},
+  subs:{n:'Combustível subsidiado',s:'Motor e freio gastam 30% menos',ic:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>'},
+  desc:{n:'Loja com desconto',s:'Módulos da loja 20% mais baratos',ic:'<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>'}
+};
 const CLX=[['frota','adiant'],['cega','mercado']],CLF={cacadores:['pedagio'],neon:['mercado','solar'],rebeldes:['corrente','minas']},PRK=.08,ROM=['','I','II','III','IV','V'];
 const lvOfPR=pr=>pr<=1?1:pr<=3?2:pr<=6?3:pr<=9?4:5,clOn=k=>!!(G&&G.cl&&G.cl.cl.includes(k)),favOn=k=>!!(G&&G.cl&&G.cl.fav.includes(k));
 const DOCK0={x:C.dock.x,y:C.dock.y},quotaBase=()=>Math.max(50,Math.round(S.r.quota*S.turnDur/360/50)*50);

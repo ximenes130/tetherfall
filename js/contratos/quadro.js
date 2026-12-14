@@ -1,4 +1,9 @@
-const QT={peq:{n:'Pequena',w:[25,5],a:.6,b:.8,k:.8,c:'#7fd8ff',ic:'▼'},pad:{n:'Padrão',w:[40,25],a:.9,b:1.2,k:1,c:'#f1ecff',ic:''},gra:{n:'Grande',w:[27,50],a:1.5,b:2.5,k:1.5,c:'#ffb000',ic:'▲'},gig:{n:'Lote gigante',w:[8,20],a:1,b:1.3,k:2.5,c:'#ff5fd2',ic:'▲▲',ref:1}};
+const QT={
+  peq:{n:'Pequena',w:[25,5],a:.6,b:.8,k:.8,c:'#7fd8ff',ic:'▼'},
+  pad:{n:'Padrão',w:[40,25],a:.9,b:1.2,k:1,c:'#f1ecff',ic:''},
+  gra:{n:'Grande',w:[27,50],a:1.5,b:2.5,k:1.5,c:'#ffb000',ic:'▲'},
+  gig:{n:'Lote gigante',w:[8,20],a:1,b:1.3,k:2.5,c:'#ff5fd2',ic:'▲▲',ref:1}
+};
 function offerQuota(o){const t=QT[o.pt]||QT.pad,v=(S.r.qVar??100)/100,f=t.a+(t.b-t.a)*(o.qf??.5),base=t.ref?(S.r.qGiant||5000)*S.turnDur/360:quotaBase();return Math.max(50,Math.round(base*(1+(f-1)*v)/50)*50)}
 function mkOffer(seed,target,o={}){const r=GEN.mkRng(seed+'|cl'),sec=mkSector(seed),pref=CLF[sec.fac]||[],cl=[];let pr=0;
  if(o.heavy&&target>=3){cl.push(r.p(Object.keys(CL).filter(k=>CL[k].pr===3)));pr=3}
